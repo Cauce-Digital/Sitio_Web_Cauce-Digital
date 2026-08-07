@@ -1,6 +1,6 @@
 # AGENTS.md — Sitio Web Cauce Digital
 
-**Contrato del agente para Claude Code.** No son sugerencias — son reglas que se siguen siempre, sin excepción, en este repo. Se consulta automáticamente al iniciar cualquier sesión de desarrollo, sin depender de que se active una skill. Origen: documento de planificación #7 (Contrato del Agente), aprobado en la fase de planificación.
+**Contrato del agente para Claude Code.** No son sugerencias — son reglas que se siguen siempre, sin excepción, en este repo. Se consulta automáticamente al iniciar cualquier sesión de desarrollo, sin depender de que se active una skill. Origen: documento de planificación #7 (Contrato del Agente), aprobado en la fase de planificación. Actualizado el 5 de agosto de 2026 con las reglas de alcance de archivos y reporte consolidado (antes vivían solo como memoria de sesión de Claude Code).
 
 **Nota de adaptación:** la plantilla estándar asume un backend Express separado, base de datos relacional (Prisma) y autenticación de usuarios. Nada de eso aplica aquí: el sitio es un **monolito Next.js casi estático**, sin login, con **una sola función de servidor** (`/api/contacto`) y **sin base de datos en la v1** (TRD, secciones 3 y 6; Esquema de Backend, sección 2). Este documento reemplaza las secciones que no aplican por los patrones reales del proyecto.
 
@@ -97,6 +97,16 @@ try {
 ```
 
 **Por qué:** el Flujo (#3, sección 5) exige que el visitante **nunca quede en duda** de si su mensaje llegó. Un error silencioso ahí es directamente un lead perdido.
+
+### Alcance de archivos, sin excepción
+
+El trabajo de Claude Code vive exclusivamente dentro de la carpeta de este proyecto (`~/Desktop/.dev_proyectos_cauce/dev.web-cauce-digital/`). No se lee, busca ni escribe fuera de ella bajo ninguna circunstancia — incluyendo búsquedas de sistema (Spotlight/`mdfind`, Time Machine, `find`/`grep` en directorios ajenos), carpetas de sincronización (Dropbox, Google Drive, iCloud), y otros proyectos de Cauce o de clientes. Si Claude Code necesita algo de afuera, se detiene y pregunta: qué necesita, por qué, y dónde cree que podría estar — Beto decide si lo provee, si busca él mismo, o si autoriza el acceso puntual. Esto aplica incluso si el objetivo es restaurar o corregir algo dentro del proyecto, y aplica también a la limpieza de residuos temporales generados durante una sesión (`/tmp` u otros): no se asume que borrar es inocuo solo porque escribir lo fue.
+
+**Origen de esta regla:** incidente real en la Rebanada 0 (5-ago-2026) — un intento de restaurar `AGENTS.md` derivó en búsquedas de sistema completo sin autorización previa. El resultado fue inofensivo, pero el patrón no: una instrucción acotada a un archivo terminó autorizando una búsqueda sin límite. Detalle completo en `handsoff_v5.md`.
+
+### Reporte consolidado y verificación cruzada
+
+Al cerrar cada rebanada (o un tramo con varios pasos), Claude Code entrega un reporte consolidado: qué comandos ejecutó, qué archivos tocó, resultado de las verificaciones (lint, build, tests), cualquier decisión tomada sobre la marcha que no estaba en el prompt original, y cualquier acceso a archivos fuera del proyecto. El chat cruza ese reporte contra el documento de planificación correspondiente antes de confirmar el cierre — no se asume que "reportó bien" equivale a "está bien". Si el reporte revela una acción fuera del alcance esperado, se detiene el avance hasta aclararlo, aunque el resultado final haya sido inofensivo.
 
 ---
 

@@ -1,6 +1,6 @@
 # SECURITY.md — Sitio Web Cauce Digital
 
-**Requisitos y protocolo de seguridad de este repo.** Origen: documento de planificación #8 (Requisitos de Seguridad), aprobado en la fase de planificación. Se consulta junto con `AGENTS.md` al trabajar cualquier cambio que toque `/api/contacto`, secretos o el manejo de datos del visitante.
+**Requisitos y protocolo de seguridad de este repo.** Origen: documento de planificación #8 (Requisitos de Seguridad), aprobado en la fase de planificación. Se consulta junto con `AGENTS.md` al trabajar cualquier cambio que toque `/api/contacto`, secretos o el manejo de datos del visitante. Actualizado el 5 de agosto de 2026.
 
 ---
 
