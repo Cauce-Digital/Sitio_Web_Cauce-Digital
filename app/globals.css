@@ -7,9 +7,23 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-work-sans), sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-lora), serif;
+  --font-body: var(--font-work-sans), sans-serif;
+
+  /* Tokens de marca (Brief #4, Anexo A) — nombres literales para uso directo */
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-secondary-text: var(--secondary-text);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-disabled: var(--disabled);
+  --color-bg: var(--background);
+  --color-bg-alt: var(--bg-alt);
+  --color-text: var(--foreground);
+  --color-text-secondary: var(--text-secondary);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,24 +63,38 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* Marca (Brief #4, Anexo A — valores exactos por muestreo del logo) */
+  --primary: #083b68;
+  --primary-hover: #052847;
+  --primary-light: #0b518e;
+  --secondary: #549ba1;
+  --secondary-text: #346165;
+  --accent: #a6602f;
+
+  /* Semánticos */
+  --success: #2a6f4d;
+  --error: #9e372e;
+  --disabled: #c1c7cd;
+
+  /* Neutros (tinte azulado) */
+  --background: #f9fafb;
+  --bg-alt: #eef0f1;
+  --border: #dde1e3;
+  --foreground: #292e32;
+  --text-secondary: #57626b;
+
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary-foreground: #f9fafb;
+  --secondary-foreground: #ffffff;
+  --muted: var(--bg-alt);
+  --muted-foreground: var(--text-secondary);
+  --accent-foreground: #ffffff;
+  --destructive: var(--error);
+  --input: var(--border);
+  --ring: var(--primary-light);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
