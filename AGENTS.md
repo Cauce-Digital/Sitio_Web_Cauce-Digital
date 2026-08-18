@@ -104,6 +104,15 @@ El trabajo de Claude Code vive exclusivamente dentro de la carpeta de este proye
 
 **Origen de esta regla:** incidente real en la Rebanada 0 (5-ago-2026) — un intento de restaurar `AGENTS.md` derivó en búsquedas de sistema completo sin autorización previa. El resultado fue inofensivo, pero el patrón no: una instrucción acotada a un archivo terminó autorizando una búsqueda sin límite. Detalle completo en `handsoff_v5.md`.
 
+#### Alcance de comandos de terminal (regla dura)
+- Todo comando ejecuta y escribe EXCLUSIVAMENTE dentro de la carpeta del proyecto.
+- Prohibido /tmp o cualquier ruta fuera del proyecto, incluso para archivos
+  temporales o harness de verificación.
+- Los temporales van en ./scratch/ (ignorada por git).
+- El criterio NO es lee-vs-escribe, sino: ¿sale de la carpeta del proyecto?
+- Ningún acceso fuera del proyecto queda autorizado por una instrucción acotada;
+  requiere aprobación explícita y separada.
+
 ### Reporte consolidado y verificación cruzada
 
 Al cerrar cada rebanada (o un tramo con varios pasos), Claude Code entrega un reporte consolidado: qué comandos ejecutó, qué archivos tocó, resultado de las verificaciones (lint, build, tests), cualquier decisión tomada sobre la marcha que no estaba en el prompt original, y cualquier acceso a archivos fuera del proyecto. El chat cruza ese reporte contra el documento de planificación correspondiente antes de confirmar el cierre — no se asume que "reportó bien" equivale a "está bien". Si el reporte revela una acción fuera del alcance esperado, se detiene el avance hasta aclararlo, aunque el resultado final haya sido inofensivo.

@@ -24,6 +24,9 @@
 .DS_Store
 *.pem
 
+# temporales de sesión (AGENTS.md §3, Alcance de comandos de terminal)
+/scratch/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

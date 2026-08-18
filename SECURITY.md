@@ -236,4 +236,17 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 ---
 
+## Anexo B: Alcance de comandos de terminal
+
+Requisito complementario a `AGENTS.md` §3 ("Alcance de archivos, sin excepción" / "Alcance de comandos de terminal") — mismo principio, visto desde el ángulo de seguridad: un comando que escribe fuera de la carpeta del proyecto es superficie no auditada, aunque el resultado sea inofensivo.
+
+- **Todo comando ejecuta y escribe exclusivamente dentro de la carpeta del proyecto** — incluye harness de verificación, compilaciones de prueba y cualquier script temporal.
+- **`/tmp` queda fuera de alcance**, igual que cualquier ruta del sistema ajena al repo (sección 2, clasificación de riesgo: la superficie de ataque relevante aquí no es solo qué se lee, sino dónde queda escrito algo que nadie audita).
+- Los temporales de sesión van en `./scratch/` (ignorada por git, ver `.gitignore`) — nunca en `/tmp` ni fuera del proyecto.
+- Ningún acceso o escritura fuera del proyecto se autoriza por una instrucción acotada; requiere aprobación explícita y separada (mismo criterio que AGENTS.md §3).
+
+**Origen:** hallazgo en la Rebanada 2 (17-ago-2026) — un harness de verificación corrió en `/tmp` en vez de en `./scratch/` dentro del proyecto.
+
+---
+
 *Documento vivo: si la implementación exige ajustar un requisito, se actualiza este archivo directamente (fuente de verdad del repo) y se refleja en el próximo handoff. La auditoría de seguridad pre-entrega (Rebanada 9) verifica su checklist de la sección 13 contra el código real.*
