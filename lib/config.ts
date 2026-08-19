@@ -10,4 +10,10 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/cauce-digital",
     youtube: null, // no existe aún → el Footer no lo renderiza
   },
+  // "Nuestras herramientas" (Copy Home R3 §6) — apagada al lanzar, sin logos.
+  // Encender y cargar `lista` queda diferido a una rebanada posterior.
+  herramientas: {
+    habilitado: false,
+    lista: [] as { nombre: string; logo: string }[],
+  },
 } as const;
