@@ -60,6 +60,32 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Escala tipográfica (Brief #4 §4.1) — H1/H2 llevan variante móvil (base)
+     y escritorio (sufijo -lg, usada con md:); H3 no varía por breakpoint. */
+  --text-h1: 2rem; /* 32px móvil */
+  --text-h1--line-height: 1.2;
+  --text-h1-lg: 2.5rem; /* 40px escritorio */
+  --text-h1-lg--line-height: 1.2;
+  --text-h2: 1.5rem; /* 24px móvil */
+  --text-h2--line-height: 1.2;
+  --text-h2-lg: 1.75rem; /* 28px escritorio */
+  --text-h2-lg--line-height: 1.2;
+  --text-h3: 1.25rem; /* 20px, sin variante por breakpoint */
+  --text-h3--line-height: 1.2;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem; /* 14px */
+  --text-small--line-height: 1.5;
+  --text-label: 0.875rem; /* 14px */
+  --text-label--line-height: 1.4;
+  --text-caption: 0.75rem; /* 12px */
+  --text-caption--line-height: 1.4;
+
+  /* Padding vertical de sección (Brief #4 §3): móvil/tablet/escritorio */
+  --spacing-section-sm: 2rem; /* 32px móvil */
+  --spacing-section-md: 3.5rem; /* 56px tablet */
+  --spacing-section-lg: 5rem; /* 80px escritorio */
 }
 
 :root {

@@ -9,9 +9,9 @@ export function RecursosDisposicion() {
   if (!siteConfig.herramientas.habilitado) return null;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
+    <section className="mx-auto max-w-6xl px-4 py-section-sm md:px-6 md:py-section-md lg:py-section-lg">
       <ScrollReveal className="max-w-2xl">
-        <h2 className="font-heading text-2xl font-semibold text-text md:text-3xl">
+        <h2 className="font-heading text-h2 md:text-h2-lg font-semibold text-text">
           Nuestras herramientas
         </h2>
         <p className="mt-2 text-base text-text-secondary">

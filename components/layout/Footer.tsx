@@ -46,7 +46,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-text">Enlaces rápidos</h3>
+            <h3 className="font-body text-h3 font-semibold text-text">Enlaces rápidos</h3>
             <ul className="mt-4 flex flex-col gap-2">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -62,7 +62,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-text">Contacto</h3>
+            <h3 className="font-body text-h3 font-semibold text-text">Contacto</h3>
             <ul className="mt-4 flex flex-col gap-2">
               <li>
                 <a

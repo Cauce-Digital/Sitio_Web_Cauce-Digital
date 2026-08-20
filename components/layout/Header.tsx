@@ -16,10 +16,10 @@ const navItems = [
 const navLinkClassName =
   "text-sm font-body font-semibold text-text hover:text-primary rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2";
 
-// Overrides puntuales sobre buttonVariants para cumplir el spec exacto del
-// Brief #4 (alto 44px, radio 8px, hover Azul 900) sin tocar components/ui/button.tsx.
+// size="lg" en components/ui/button.tsx ya cumple el spec del Brief #4
+// (alto 44px, radio 8px); aquí solo se ajustan peso de fuente y hover de marca.
 const ctaClassName =
-  "h-11 rounded-[8px] px-5 font-body text-sm font-semibold hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary-light";
+  "font-semibold hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary-light";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -44,7 +44,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild className={ctaClassName}>
+          <Button asChild size="lg" className={ctaClassName}>
             <Link href="/contacto">Conversemos</Link>
           </Button>
 
