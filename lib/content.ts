@@ -77,3 +77,29 @@ export function getArticulosPublicados(): Articulo[] {
     .map((slug) => getArticuloBySlug(slug))
     .filter((articulo) => articulo.publicado);
 }
+
+export type BloqueCaso = {
+  titulo: string;
+  parrafos: string[];
+};
+
+// Los casos siguen una convención fija de 3 bloques "## Título" (R2): no es
+// markdown libre, por lo que se parsea por heading en vez de sumar un
+// renderer de markdown genérico (remark/rehype no están completos en el repo).
+export function parsearBloquesCaso(contenido: string): BloqueCaso[] {
+  return contenido
+    .trim()
+    .split(/\n(?=## )/)
+    .map((bloque) => {
+      const [primeraLinea, ...resto] = bloque.trim().split("\n");
+      return {
+        titulo: primeraLinea.replace(/^##\s*/, "").trim(),
+        parrafos: resto
+          .join("\n")
+          .trim()
+          .split(/\n\s*\n/)
+          .map((parrafo) => parrafo.trim())
+          .filter(Boolean),
+      };
+    });
+}

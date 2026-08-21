@@ -18,3 +18,20 @@ export type Articulo = {
   slug: string;
   contenido: string;
 };
+
+export type FormulaTrabajoItem = {
+  titulo: string;
+  texto: string;
+};
+
+export type Pilar = {
+  nombre: string;
+  slug: string;
+  promesa: string; // encabezado, 1 línea
+  aQuienLeSirve: string; // 1 línea, para el índice /servicios
+  queResuelve: string;
+  formulaTrabajo: FormulaTrabajoItem[]; // largo variable entre pilares — no asumir un # fijo
+  pruebaConfianza?: string; // opcional — no todos los pilares tienen caso aún
+  seoTitulo: string;
+  seoDescripcion: string;
+};

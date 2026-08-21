@@ -22,7 +22,7 @@ export function ResumenServicios() {
                 <h3 className="font-body text-h3 font-semibold text-primary group-hover:text-primary-hover">
                   {pilar.nombre}
                 </h3>
-                <p className="text-sm text-text-secondary">{pilar.bajada}</p>
+                <p className="text-sm text-text-secondary">{pilar.promesa}</p>
               </Link>
             </ScrollReveal>
           ))}
