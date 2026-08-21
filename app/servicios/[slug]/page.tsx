@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { ContactForm } from "@/components/forms/ContactForm";
 import { pilares } from "@/lib/pilares";
 import type { Pilar } from "@/lib/types";
 
@@ -99,11 +98,9 @@ export default async function PilarPage({
           <h2 className="font-heading text-h2 md:text-h2-lg font-semibold text-text">
             ¿Este es tu próximo paso?
           </h2>
-          <Button asChild size="lg" className="font-semibold hover:bg-primary-hover">
-            <Link href={`/contacto?origen=${pilar.slug}`}>
-              Conversemos, sin compromiso
-            </Link>
-          </Button>
+          <div className="w-full max-w-2xl">
+            <ContactForm origen={pilar.slug} />
+          </div>
         </div>
       </section>
     </>

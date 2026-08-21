@@ -1,7 +1,6 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ContactForm } from "@/components/forms/ContactForm";
 
 export function ContactoCierre() {
   return (
@@ -15,9 +14,9 @@ export function ContactoCierre() {
           preocupa o qué te gustaría mejorar en tu negocio, y conversamos —
           sin costo y sin compromiso.
         </p>
-        <Button asChild size="lg" className="font-semibold hover:bg-primary-hover">
-          <Link href="/contacto">Conversemos, sin compromiso</Link>
-        </Button>
+        <div className="w-full">
+          <ContactForm origen="general" />
+        </div>
         <p className="text-sm text-text-secondary">
           ¿Prefieres algo más directo?{" "}
           <a
