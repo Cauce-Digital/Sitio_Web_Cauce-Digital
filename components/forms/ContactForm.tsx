@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { Turnstile } from "@marsidev/react-turnstile";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,6 +40,7 @@ export function ContactForm({ origen }: Props) {
   const [mensajeError, setMensajeError] = useState<string | null>(null);
   const [consentimiento, setConsentimiento] = useState(false);
   const [errorConsentimiento, setErrorConsentimiento] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
 
   function actualizarCampo(campo: keyof CamposFormulario, valor: string) {
     setCampos((prev) => ({ ...prev, [campo]: valor }));
@@ -75,6 +77,13 @@ export function ContactForm({ origen }: Props) {
 
     setErrores({});
     setErrorConsentimiento(null);
+
+    if (!turnstileToken) {
+      setMensajeError("Verificación de seguridad pendiente. Espera un momento.");
+      setEstado("error");
+      return;
+    }
+
     setEstado("enviando");
 
     // consentimiento es un requisito de UI/legal — no forma parte del
@@ -92,7 +101,7 @@ export function ContactForm({ origen }: Props) {
       const respuesta = await fetch("/api/contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, website: honeypot }),
+        body: JSON.stringify({ ...payload, website: honeypot, turnstileToken }),
       });
       const resultado = await respuesta.json();
 
@@ -105,6 +114,7 @@ export function ContactForm({ origen }: Props) {
       setEstado("exito");
       setCampos(CAMPOS_INICIALES);
       setConsentimiento(false);
+      setTurnstileToken(null);
     } catch {
       setMensajeError("No pudimos enviar tu mensaje.");
       setEstado("error");
@@ -250,6 +260,13 @@ export function ContactForm({ origen }: Props) {
           <p className="text-sm text-destructive">{errorConsentimiento}</p>
         )}
       </div>
+
+      <Turnstile
+        siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+        onSuccess={(token) => setTurnstileToken(token)}
+        onExpire={() => setTurnstileToken(null)}
+        onError={() => setTurnstileToken(null)}
+      />
 
       <Button type="submit" size="lg" disabled={enviando} className="font-semibold">
         {estado === "enviando" ? "Enviando…" : "Enviar mensaje"}

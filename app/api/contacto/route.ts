@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 import { contactoSchema, type ContactoPayload } from "@/lib/validations/contacto";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { siteConfig } from "@/lib/config";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -19,11 +18,39 @@ async function conTimeout<T>(promesa: Promise<T>, ms: number): Promise<T> {
   return Promise.race([promesa, timeout]);
 }
 
+async function verificarTurnstile(token: unknown): Promise<boolean> {
+  if (typeof token !== "string" || !token) {
+    return false;
+  }
+
+  try {
+    const respuesta = await conTimeout(
+      fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          secret: process.env.TURNSTILE_SECRET_KEY,
+          response: token,
+        }),
+      }),
+      TIMEOUT_MS
+    );
+    const resultado = await respuesta.json();
+    return resultado.success === true;
+  } catch (error) {
+    console.error("Fallo al verificar Turnstile", {
+      error: error instanceof Error ? error.message : String(error),
+      timestamp: new Date().toISOString(),
+    });
+    return false;
+  }
+}
+
 async function entregarLeadADestino(contacto: ContactoPayload) {
   await conTimeout(
     resend.emails.send({
       from: REMITENTE,
-      to: siteConfig.correo,
+      to: "cuentasluisvalv@gmail.com", // TODO R9: cambiar a caucedigital.cl@gmail.com tras verificar dominio en Resend
       replyTo: contacto.correo,
       subject: `Nuevo contacto desde ${contacto.origen}`,
       text: [
@@ -69,6 +96,14 @@ export async function POST(req: Request) {
   // se descarta en silencio, sin delatar el motivo ni consumir cuota de rate limit.
   if (body.website) {
     return Response.json({ ok: true });
+  }
+
+  const turnstileValido = await verificarTurnstile(body.turnstileToken);
+  if (!turnstileValido) {
+    return Response.json(
+      { ok: false, error: "Verificación de seguridad fallida. Recarga la página." },
+      { status: 400 }
+    );
   }
 
   const allowed = await checkRateLimit(req);

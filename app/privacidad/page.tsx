@@ -73,6 +73,29 @@ export default function PrivacidadPage() {
 
         <div className="flex flex-col gap-3">
           <h2 className="font-heading text-h2 md:text-h2-lg font-semibold text-text">
+            Servicios de terceros
+          </h2>
+          <p className="text-base text-text-secondary">
+            Este sitio utiliza Turnstile de Cloudflare como servicio de
+            verificación de seguridad invisible. Cloudflare procesa
+            información técnica de tu dispositivo y navegador para
+            determinar si eres un visitante humano. Este proceso ocurre sin
+            interacción visible de tu parte. Para más información, consulta
+            el{" "}
+            <a
+              href="https://www.cloudflare.com/cloudflare-customer-dpa-addendum/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-text"
+            >
+              Turnstile Privacy Addendum
+            </a>{" "}
+            de Cloudflare.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <h2 className="font-heading text-h2 md:text-h2-lg font-semibold text-text">
             Tus derechos
           </h2>
           <p className="text-base text-text-secondary">
