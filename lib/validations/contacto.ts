@@ -12,3 +12,12 @@ export const contactoSchema = z.object({
 });
 
 export type ContactoPayload = z.infer<typeof contactoSchema>;
+
+// Esquema de cliente: agrega el checkbox de consentimiento a la Política de
+// Privacidad. Es un requisito de UI/legal, no de negocio — el servidor
+// (route.ts) sigue validando con contactoSchema, sin este campo.
+export const contactoClienteSchema = contactoSchema.extend({
+  consentimiento: z.literal(true, { error: "Debes aceptar para continuar" }),
+});
+
+export type ContactoClientePayload = z.infer<typeof contactoClienteSchema>;

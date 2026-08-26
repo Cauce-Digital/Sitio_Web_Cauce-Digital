@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { contactoSchema } from "@/lib/validations/contacto";
+import { contactoClienteSchema, type ContactoPayload } from "@/lib/validations/contacto";
 import { siteConfig } from "@/lib/config";
 
 type Estado = "vacio" | "llenando" | "validando" | "enviando" | "exito" | "error";
@@ -36,6 +37,8 @@ export function ContactForm({ origen }: Props) {
   const [campos, setCampos] = useState<CamposFormulario>(CAMPOS_INICIALES);
   const [errores, setErrores] = useState<Partial<Record<keyof CamposFormulario, string>>>({});
   const [mensajeError, setMensajeError] = useState<string | null>(null);
+  const [consentimiento, setConsentimiento] = useState(false);
+  const [errorConsentimiento, setErrorConsentimiento] = useState<string | null>(null);
 
   function actualizarCampo(campo: keyof CamposFormulario, valor: string) {
     setCampos((prev) => ({ ...prev, [campo]: valor }));
@@ -52,28 +55,44 @@ export function ContactForm({ origen }: Props) {
     const honeypot = (evento.currentTarget.elements.namedItem("website") as HTMLInputElement)
       ?.value;
 
-    const parsed = contactoSchema.safeParse({ ...campos, origen });
+    const parsed = contactoClienteSchema.safeParse({ ...campos, origen, consentimiento });
     if (!parsed.success) {
       const camposConError: Partial<Record<keyof CamposFormulario, string>> = {};
+      let errorConsentimientoActual: string | null = null;
       for (const issue of parsed.error.issues) {
-        const campo = issue.path[0] as keyof CamposFormulario;
-        if (campo && !camposConError[campo]) {
-          camposConError[campo] = issue.message;
+        const campo = issue.path[0];
+        if (campo === "consentimiento") {
+          errorConsentimientoActual ??= issue.message;
+        } else if (campo && !camposConError[campo as keyof CamposFormulario]) {
+          camposConError[campo as keyof CamposFormulario] = issue.message;
         }
       }
       setErrores(camposConError);
+      setErrorConsentimiento(errorConsentimientoActual);
       setEstado("llenando");
       return;
     }
 
     setErrores({});
+    setErrorConsentimiento(null);
     setEstado("enviando");
+
+    // consentimiento es un requisito de UI/legal — no forma parte del
+    // payload que espera el servidor (route.ts valida con contactoSchema).
+    const payload: ContactoPayload = {
+      nombre: parsed.data.nombre,
+      telefono: parsed.data.telefono,
+      correo: parsed.data.correo,
+      empresa: parsed.data.empresa,
+      mensaje: parsed.data.mensaje,
+      origen: parsed.data.origen,
+    };
 
     try {
       const respuesta = await fetch("/api/contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...parsed.data, website: honeypot }),
+        body: JSON.stringify({ ...payload, website: honeypot }),
       });
       const resultado = await respuesta.json();
 
@@ -85,6 +104,7 @@ export function ContactForm({ origen }: Props) {
 
       setEstado("exito");
       setCampos(CAMPOS_INICIALES);
+      setConsentimiento(false);
     } catch {
       setMensajeError("No pudimos enviar tu mensaje.");
       setEstado("error");
@@ -203,6 +223,33 @@ export function ContactForm({ origen }: Props) {
           </AlertDescription>
         </Alert>
       )}
+
+      <div className="flex flex-col gap-1.5">
+        <label className="flex items-start gap-2 text-sm text-text-secondary">
+          <input
+            type="checkbox"
+            checked={consentimiento}
+            onChange={(e) => {
+              setConsentimiento(e.target.checked);
+              if (errorConsentimiento) {
+                setErrorConsentimiento(null);
+              }
+            }}
+            aria-invalid={Boolean(errorConsentimiento)}
+            disabled={enviando}
+            className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary"
+          />
+          <span>
+            He leído y acepto la{" "}
+            <Link href="/privacidad" className="underline hover:text-text">
+              Política de Privacidad
+            </Link>
+          </span>
+        </label>
+        {errorConsentimiento && (
+          <p className="text-sm text-destructive">{errorConsentimiento}</p>
+        )}
+      </div>
 
       <Button type="submit" size="lg" disabled={enviando} className="font-semibold">
         {estado === "enviando" ? "Enviando…" : "Enviar mensaje"}
