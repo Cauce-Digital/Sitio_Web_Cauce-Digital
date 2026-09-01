@@ -47,7 +47,7 @@ async function verificarTurnstile(token: unknown): Promise<boolean> {
 }
 
 async function entregarLeadADestino(contacto: ContactoPayload) {
-  await conTimeout(
+  const { error } = await conTimeout(
     resend.emails.send({
       from: REMITENTE,
       to: "cuentasluisvalv@gmail.com", // TODO R9: cambiar a caucedigital.cl@gmail.com tras verificar dominio en Resend
@@ -66,6 +66,7 @@ async function entregarLeadADestino(contacto: ContactoPayload) {
     }),
     TIMEOUT_MS
   );
+  if (error) throw new Error(`Resend entrega lead: ${error.message}`);
 }
 
 async function buscarContactoPorEmail(email: string): Promise<string | null> {
@@ -167,7 +168,7 @@ async function sincronizarConAirtable(data: ContactoPayload): Promise<void> {
 }
 
 async function enviarCopiaAlVisitante(contacto: ContactoPayload) {
-  await conTimeout(
+  const { error } = await conTimeout(
     resend.emails.send({
       from: REMITENTE,
       to: contacto.correo,
@@ -185,6 +186,7 @@ async function enviarCopiaAlVisitante(contacto: ContactoPayload) {
     }),
     TIMEOUT_MS
   );
+  if (error) console.error("Resend copia visitante:", { message: error.message });
 }
 
 export async function POST(req: Request) {
