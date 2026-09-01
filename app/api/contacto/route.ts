@@ -68,6 +68,104 @@ async function entregarLeadADestino(contacto: ContactoPayload) {
   );
 }
 
+async function buscarContactoPorEmail(email: string): Promise<string | null> {
+  const formula = encodeURIComponent(`{Email}="${email}"`);
+  const respuesta = await conTimeout(
+    fetch(
+      `https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/Contactos?filterByFormula=${formula}`,
+      {
+        headers: { Authorization: `Bearer ${process.env.AIRTABLE_PAT}` },
+      }
+    ),
+    TIMEOUT_MS
+  );
+
+  if (!respuesta.ok) {
+    throw new Error(`Airtable buscar contacto: ${respuesta.status}`);
+  }
+
+  const resultado = await respuesta.json();
+  if (!resultado.records) {
+    throw new Error("Airtable: respuesta inesperada en búsqueda");
+  }
+  if (resultado.records.length === 0) {
+    return null;
+  }
+  if (!resultado.records[0].id) {
+    throw new Error("Airtable: respuesta inesperada en búsqueda");
+  }
+  return resultado.records[0].id;
+}
+
+async function crearContacto(data: ContactoPayload): Promise<string> {
+  const respuesta = await conTimeout(
+    fetch(`https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/Contactos`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.AIRTABLE_PAT}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        fields: {
+          "Nombre Completo": data.nombre,
+          Email: data.correo,
+          Teléfono: data.telefono,
+          Empresa: data.empresa,
+        },
+      }),
+    }),
+    TIMEOUT_MS
+  );
+
+  if (!respuesta.ok) {
+    throw new Error(`Airtable crear contacto: ${respuesta.status}`);
+  }
+
+  const resultado = await respuesta.json();
+  if (!resultado.id) {
+    throw new Error("Airtable: id ausente al crear contacto");
+  }
+  return resultado.id;
+}
+
+async function crearOportunidad(contactoId: string, data: ContactoPayload): Promise<void> {
+  const respuesta = await conTimeout(
+    fetch(`https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/Oportunidades`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.AIRTABLE_PAT}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        fields: {
+          Contactos: [contactoId],
+          Status: "Nuevo Prospecto",
+          "Último Contacto": new Date().toISOString().split('T')[0],
+          Comentarios: data.mensaje,
+        },
+      }),
+    }),
+    TIMEOUT_MS
+  );
+
+  if (!respuesta.ok) {
+    throw new Error(`Airtable crear oportunidad: ${respuesta.status}`);
+  }
+}
+
+async function sincronizarConAirtable(data: ContactoPayload): Promise<void> {
+  try {
+    const contactoId = await buscarContactoPorEmail(data.correo);
+    const id = contactoId ?? (await crearContacto(data));
+    await crearOportunidad(id, data);
+  } catch (error) {
+    console.error("Airtable sync error:", {
+      operation: "sincronizarConAirtable",
+      message: error instanceof Error ? error.message : String(error),
+    });
+  }
+}
+
 async function enviarCopiaAlVisitante(contacto: ContactoPayload) {
   await conTimeout(
     resend.emails.send({
@@ -125,6 +223,7 @@ export async function POST(req: Request) {
   try {
     await entregarLeadADestino(parsed.data);
     await enviarCopiaAlVisitante(parsed.data);
+    await sincronizarConAirtable(parsed.data);
     return Response.json({ ok: true });
   } catch (error) {
     console.error("Fallo en /api/contacto", {
