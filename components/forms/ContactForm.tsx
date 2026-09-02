@@ -136,7 +136,7 @@ export function ContactForm({ origen }: Props) {
   const enviando = estado === "enviando" || estado === "validando";
 
   return (
-    <form onSubmit={manejarEnvio} noValidate className="flex flex-col gap-4">
+    <form onSubmit={manejarEnvio} noValidate className="flex flex-col gap-2">
       <input type="hidden" name="origen" value={origen} />
 
       {/* Honeypot — oculto visualmente (clip, no display:none) para no
@@ -212,6 +212,7 @@ export function ContactForm({ origen }: Props) {
           onChange={(e) => actualizarCampo("mensaje", e.target.value)}
           aria-invalid={Boolean(errores.mensaje)}
           disabled={enviando}
+          className="min-h-12"
         />
         {errores.mensaje && <p className="text-sm text-destructive">{errores.mensaje}</p>}
       </div>

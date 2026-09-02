@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
@@ -22,11 +22,41 @@ const navLinkClassName =
 const ctaClassName =
   "font-semibold hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary-light";
 
+// Umbral (px) bajo el cual el header nunca se oculta — evita que desaparezca
+// con el primer roce de scroll dentro del hero.
+const UMBRAL_SCROLL_OCULTAR = 80;
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [oculto, setOculto] = useState(false);
+  const ultimoScrollY = useRef(0);
+
+  useEffect(() => {
+    function manejarScroll() {
+      const scrollActual = window.scrollY;
+
+      if (scrollActual < UMBRAL_SCROLL_OCULTAR) {
+        setOculto(false);
+      } else if (scrollActual > ultimoScrollY.current) {
+        setOculto(true);
+      } else if (scrollActual < ultimoScrollY.current) {
+        setOculto(false);
+      }
+
+      ultimoScrollY.current = scrollActual;
+    }
+
+    window.addEventListener("scroll", manejarScroll, { passive: true });
+    return () => window.removeEventListener("scroll", manejarScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b border-border bg-background transition-transform duration-300",
+        oculto && "-translate-y-full"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
         <Link
           href="/"
