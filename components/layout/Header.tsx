@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -29,10 +30,16 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
         <Link
           href="/"
-          className="font-heading text-xl font-semibold text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2"
+          className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2"
           onClick={() => setMenuOpen(false)}
         >
-          Cauce Digital
+          <Image
+            src="/images/CauceDigital-Transparente.png"
+            alt="Cauce Digital"
+            width={91}
+            height={40}
+            priority
+          />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">

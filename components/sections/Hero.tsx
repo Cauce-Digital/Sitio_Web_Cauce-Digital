@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { WaveDivider } from "@/components/WaveDivider";
@@ -5,14 +6,23 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function Hero() {
   return (
-    <section className="bg-bg-alt">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-section-sm md:px-6 md:py-section-md lg:py-section-lg">
+    <section className="relative isolate overflow-hidden">
+      <Image
+        src="/images/cauce_hero_rio.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-black/50" />
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-section-sm md:px-6 md:py-section-md lg:py-section-lg">
         <ScrollReveal className="flex max-w-2xl flex-col items-start gap-6">
-          <h1 className="font-heading text-h1 md:text-h1-lg font-semibold text-text">
+          <h1 className="font-heading text-h1 md:text-h1-lg font-semibold text-white">
             Digitalizamos tu negocio sin que tengas que volverte experto en
             tecnología.
           </h1>
-          <p className="max-w-xl text-base text-text-secondary md:text-lg">
+          <p className="max-w-xl text-base text-white/90 md:text-lg">
             En Cauce te escuchamos para entender tu rubro, te explicamos todo
             en simple y ponemos las herramientas a trabajar por ti.
           </p>
@@ -21,7 +31,7 @@ export function Hero() {
           </Button>
         </ScrollReveal>
       </div>
-      <WaveDivider />
+      <WaveDivider className="relative z-10" />
     </section>
   );
 }

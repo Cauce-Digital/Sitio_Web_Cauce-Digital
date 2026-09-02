@@ -3,7 +3,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function ResumenNosotros() {
   return (
-    <section className="bg-bg-alt">
+    <section className="bg-background">
       <div className="mx-auto max-w-6xl px-4 py-section-sm md:px-6 md:py-section-md lg:py-section-lg">
         <ScrollReveal className="flex max-w-2xl flex-col gap-4">
           <h2 className="font-heading text-h2 md:text-h2-lg font-semibold text-text">

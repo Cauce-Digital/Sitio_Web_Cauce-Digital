@@ -182,3 +182,66 @@
     @apply font-sans;
   }
 }
+
+@layer components {
+  /* Patrón de olas CSS puro (radial-gradient repetido, sin librerías) para
+     fondos de sección — variables con prefijo --wave- para no colisionar con
+     los tokens globales (--c1/--c2/--s ya se usan en otro sentido en :root). */
+  .bg-wave-pattern {
+    background-color: #f9fafb;
+    background-image: radial-gradient(circle, rgba(8, 59, 104, 0.18) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  /* Tarjetas de pilar en ResumenServicios: panel "reveal" que sube desde abajo
+     al hover/focus (rotateX + transform-origin, sin cubrir Tailwind nativo). */
+  .pilar-card {
+    perspective: 1000px;
+  }
+  .pilar-card__panel {
+    transform: rotateX(-90deg);
+    transform-origin: bottom;
+    backface-visibility: hidden;
+    transition: transform 0.4s ease;
+  }
+  .pilar-card:hover .pilar-card__panel,
+  .pilar-card:focus-visible .pilar-card__panel {
+    transform: rotateX(0deg);
+  }
+
+  /* Tarjeta CasoCard: borde con gradiente animado + resplandor difuso detrás,
+     inspirado en el patrón UIverse de Pravins01, recoloreado a marca Cauce.
+     El efecto vive en el div interno (.caso-card-wrapper), no en el <Link> —
+     el <Link> vive dentro de un grid y su propio contexto de apilamiento
+     recortaba el ::before/::after antes de que llegaran a pintarse.
+     ::before va en z-index: 0 (no negativo) porque ahora compite con el
+     div de contenido, que se sube explícitamente a z-index: 1 — por eso el
+     div de contenido necesita su propio position: relative + z-index: 1
+     (ver CasoCard.tsx), ya no basta con ser contenido estático sin posicionar. */
+  .caso-card-wrapper {
+    position: relative;
+  }
+  .caso-card-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    z-index: 0;
+    border-radius: inherit;
+    background: linear-gradient(-45deg, #083b68, #549ba1);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .caso-card-wrapper:hover::before,
+  .group:focus-visible .caso-card-wrapper::before {
+    transform: rotate(-90deg) scaleX(1.34) scaleY(0.77);
+  }
+  .caso-card-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(-45deg, #083b68, #549ba1);
+    filter: blur(24px);
+    opacity: 0.8;
+  }
+}
