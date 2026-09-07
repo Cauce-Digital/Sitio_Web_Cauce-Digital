@@ -37,7 +37,7 @@ export function FormulaTrabajo() {
             <span className="font-heading text-3xl font-semibold text-secondary">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <h3 className="font-body text-h3 font-semibold text-text">
+            <h3 className="font-heading text-h3 font-semibold text-text">
               {paso.nombre}
             </h3>
             <p className="text-sm text-text-secondary">{paso.descripcion}</p>

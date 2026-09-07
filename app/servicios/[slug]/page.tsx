@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { pilares } from "@/lib/pilares";
 import type { Pilar } from "@/lib/types";
@@ -44,14 +45,24 @@ export default async function PilarPage({
 
   return (
     <>
-      <section className="bg-bg-alt">
-        <div className="mx-auto max-w-6xl px-4 py-section-sm md:px-6 md:py-section-md lg:py-section-lg">
-          <h1 className="font-heading text-h1 md:text-h1-lg font-semibold text-text">
-            {pilar.nombre}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-text-secondary md:text-lg">
-            {pilar.promesa}
-          </p>
+      <section className="relative h-48 w-full overflow-hidden md:h-72">
+        <Image
+          src={pilar.imagen}
+          alt={pilar.nombre}
+          fill
+          priority
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 flex items-center">
+          <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
+            <h1 className="font-heading text-h1 md:text-h1-lg font-semibold text-white">
+              {pilar.nombre}
+            </h1>
+            <p className="mt-4 max-w-2xl text-base text-white md:text-lg">
+              {pilar.promesa}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -75,7 +86,7 @@ export default async function PilarPage({
                 <span className="font-heading text-3xl font-semibold text-secondary">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="font-body text-h3 font-semibold text-text">
+                <h3 className="font-heading text-h3 font-semibold text-text">
                   {paso.titulo}
                 </h3>
                 <p className="text-sm text-text-secondary">{paso.texto}</p>

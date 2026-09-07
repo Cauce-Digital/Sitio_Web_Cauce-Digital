@@ -27,6 +27,7 @@ export type FormulaTrabajoItem = {
 export type Pilar = {
   nombre: string;
   slug: string;
+  imagen: string;
   promesa: string; // encabezado, 1 línea
   aQuienLeSirve: string; // 1 línea, para el índice /servicios
   queResuelve: string;

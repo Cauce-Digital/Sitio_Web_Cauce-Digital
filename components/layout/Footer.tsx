@@ -1,15 +1,13 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { pilares } from "@/lib/pilares";
 
 const quickLinks = [
   { label: "Servicios", href: "/servicios" },
   { label: "Portafolio", href: "/portafolio" },
   { label: "Nosotros", href: "/nosotros" },
-  { label: "Blog", href: "/blog" },
   { label: "Contacto", href: "/contacto" },
 ];
-
-// TODO: sumar los 4 sub-enlaces de pilar (Flujo #3) cuando exista lib/pilares.ts (R2/R4).
 
 const socialLinks = [
   {
@@ -46,23 +44,43 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-body text-h3 font-semibold text-text">Enlaces rápidos</h3>
+            <h3 className="font-heading text-h3 font-semibold text-text">Enlaces rápidos</h3>
             <ul className="mt-4 flex flex-col gap-2">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-text-secondary hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 rounded-md"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {quickLinks.flatMap((link) => {
+                const enlace = (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-text-secondary hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 rounded-md"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+
+                if (link.href !== "/servicios") {
+                  return [enlace];
+                }
+
+                return [
+                  enlace,
+                  ...pilares.map((pilar) => (
+                    <li key={pilar.slug}>
+                      <Link
+                        href={`/servicios/${pilar.slug}`}
+                        className="pl-3 text-sm text-text-secondary hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 rounded-md"
+                      >
+                        {pilar.nombre}
+                      </Link>
+                    </li>
+                  )),
+                ];
+              })}
             </ul>
           </div>
 
           <div>
-            <h3 className="font-body text-h3 font-semibold text-text">Contacto</h3>
+            <h3 className="font-heading text-h3 font-semibold text-text">Contacto</h3>
             <ul className="mt-4 flex flex-col gap-2">
               <li>
                 <a

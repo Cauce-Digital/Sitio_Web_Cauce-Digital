@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -14,17 +15,32 @@ export default function NosotrosPage() {
   return (
     <>
       <section className="mx-auto max-w-6xl px-4 py-section-sm md:px-6 md:py-section-md lg:py-section-lg">
-        <ScrollReveal className="max-w-2xl">
-          <h1 className="font-heading text-h1 md:text-h1-lg font-semibold text-text">
-            Detrás de Cauce hay alguien que entiende primero tu negocio, y
-            propone tecnología después.
-          </h1>
-          <p className="mt-4 text-base text-text-secondary md:text-lg">
-            No somos una agencia con muchos nombres y ningún rostro. Somos un
-            trabajo cercano, hecho con criterio, para que digitalizar tu
-            negocio deje de dar susto.
-          </p>
-        </ScrollReveal>
+        <div className="flex flex-col-reverse items-center gap-10 md:flex-row md:items-start">
+          <div className="flex-1">
+            <ScrollReveal>
+              <h1 className="font-heading text-h1 md:text-h1-lg font-semibold text-text">
+                Detrás de Cauce hay alguien que entiende primero tu negocio, y
+                propone tecnología después.
+              </h1>
+              <p className="mt-4 text-base text-text-secondary md:text-lg">
+                No somos una agencia con muchos nombres y ningún rostro. Somos
+                un trabajo cercano, hecho con criterio, para que digitalizar
+                tu negocio deje de dar susto.
+              </p>
+            </ScrollReveal>
+          </div>
+
+          <div className="flex-shrink-0">
+            <Image
+              src="/images/cauce-quien-soy.png"
+              alt="Luis Valdés — fundador de Cauce Digital"
+              width={300}
+              height={300}
+              className="rounded-full object-cover"
+              priority
+            />
+          </div>
+        </div>
       </section>
 
       <section className="bg-bg-alt">

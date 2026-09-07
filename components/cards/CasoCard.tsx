@@ -17,7 +17,7 @@ export function CasoCard({ caso }: { caso: Caso }) {
             <span className="text-xs font-semibold uppercase tracking-wide text-white/70">
               {caso.cliente}
             </span>
-            <h3 className="font-body text-h3 font-semibold text-white">{caso.titulo}</h3>
+            <h3 className="font-heading text-h3 font-semibold text-white">{caso.titulo}</h3>
             <p className="text-sm text-white/80">{caso.resumen}</p>
             <span className="mt-2 text-sm font-semibold text-white">Ver caso →</span>
           </div>

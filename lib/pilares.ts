@@ -6,6 +6,7 @@ export const pilares: Pilar[] = [
   {
     nombre: "Diagnóstico Digital",
     slug: "diagnostico-digital",
+    imagen: "/images/cauce_servicios_01.jpg",
     promesa:
       "Antes de invertir un peso en tecnología, ten claro qué te conviene digitalizar, en qué orden y por qué.",
     aQuienLeSirve:
@@ -38,6 +39,7 @@ export const pilares: Pilar[] = [
   {
     nombre: "Presencia Digital",
     slug: "presencia-digital",
+    imagen: "/images/cauce_servicios_02.jpg",
     promesa:
       "Un sitio web o canal de venta que te encuentra tu cliente, se ve profesional y queda 100% a tu nombre desde el primer día.",
     aQuienLeSirve:
@@ -97,6 +99,7 @@ export const pilares: Pilar[] = [
   {
     nombre: "Gestión Digital",
     slug: "gestion-digital",
+    imagen: "/images/cauce_servicios_03.jpg",
     promesa:
       "Que las tareas repetitivas de tu negocio pasen a hacerse solas, para que tu tiempo vuelva a lo importante.",
     aQuienLeSirve: "Si hay tareas repetitivas que hoy haces a mano y te quitan tiempo.",
@@ -150,6 +153,7 @@ export const pilares: Pilar[] = [
   {
     nombre: "Decisiones Digitales",
     slug: "decisiones-digitales",
+    imagen: "/images/cauce_servicios_04.jpg",
     promesa:
       "Ordena la información de tu negocio para que tomar decisiones deje de ser adivinar y pase a ser mirar.",
     aQuienLeSirve: "Si tu información del negocio está dispersa y decidir se siente como adivinar.",

@@ -26,7 +26,7 @@ export function ResumenServicios() {
                 {/* Frente: imagen + título, visible en reposo */}
                 <div className="absolute inset-0">
                   <Image
-                    src="/images/cauce_servicios_00.jpg"
+                    src={pilar.imagen}
                     alt=""
                     fill
                     className="object-cover"
@@ -46,7 +46,7 @@ export function ResumenServicios() {
 
                 {/* Panel: sube desde abajo al hacer hover/focus, cubre la imagen */}
                 <div className="pilar-card__panel absolute inset-0 flex flex-col justify-center gap-3 bg-card p-6">
-                  <h3 className="card__title font-body text-h3 font-semibold text-primary">
+                  <h3 className="card__title font-heading text-h3 font-semibold text-primary">
                     {pilar.nombre}
                   </h3>
                   <p className="card__description text-sm text-text-secondary">
