@@ -33,6 +33,15 @@ type Props = {
   origen: string;
 };
 
+function formatearTelefono(digits: string): string {
+  const d = digits.slice(0, 12);
+  // Formato chileno: 9 1234 5678 (1 + 4 + 4)
+  // Para otros países aplica agrupación genérica de 3+3+3
+  if (d.length <= 1) return d;
+  if (d.length <= 5) return `${d.slice(0, 1)} ${d.slice(1)}`;
+  return `${d.slice(0, 1)} ${d.slice(1, 5)} ${d.slice(5)}`;
+}
+
 export function ContactForm({ origen }: Props) {
   const [estado, setEstado] = useState<Estado>("vacio");
   const [campos, setCampos] = useState<CamposFormulario>(CAMPOS_INICIALES);
@@ -41,6 +50,9 @@ export function ContactForm({ origen }: Props) {
   const [consentimiento, setConsentimiento] = useState(false);
   const [errorConsentimiento, setErrorConsentimiento] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  // Estado local, no forma parte de CamposFormulario ni del schema — se
+  // concatena con telefono recién al construir el payload (3e).
+  const [codigoPais, setCodigoPais] = useState("+56");
 
   function actualizarCampo(campo: keyof CamposFormulario, valor: string) {
     setCampos((prev) => ({ ...prev, [campo]: valor }));
@@ -90,7 +102,7 @@ export function ContactForm({ origen }: Props) {
     // payload que espera el servidor (route.ts valida con contactoSchema).
     const payload: ContactoPayload = {
       nombre: parsed.data.nombre,
-      telefono: parsed.data.telefono,
+      telefono: `${codigoPais} ${parsed.data.telefono}`,
       correo: parsed.data.correo,
       empresa: parsed.data.empresa,
       mensaje: parsed.data.mensaje,
@@ -154,26 +166,64 @@ export function ContactForm({ origen }: Props) {
         <Input
           id="nombre"
           name="nombre"
+          placeholder="María González"
           value={campos.nombre}
-          onChange={(e) => actualizarCampo("nombre", e.target.value)}
+          onChange={(e) => {
+            actualizarCampo("nombre", e.target.value);
+            if (errores.nombre && e.target.value.trim()) {
+              setErrores((prev) => ({ ...prev, nombre: undefined }));
+            }
+          }}
           aria-invalid={Boolean(errores.nombre)}
           disabled={enviando}
+          className="bg-white"
         />
         {errores.nombre && <p className="text-sm text-destructive">{errores.nombre}</p>}
       </div>
 
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="telefono">Teléfono</Label>
-        <Input
-          id="telefono"
-          name="telefono"
-          type="tel"
-          value={campos.telefono}
-          onChange={(e) => actualizarCampo("telefono", e.target.value)}
-          aria-invalid={Boolean(errores.telefono)}
-          disabled={enviando}
-        />
-        {errores.telefono && <p className="text-sm text-destructive">{errores.telefono}</p>}
+        <div className="flex gap-2">
+          <select
+            value={codigoPais}
+            onChange={(e) => setCodigoPais(e.target.value)}
+            disabled={enviando}
+            className="h-8 rounded-lg border border-input bg-white
+                       px-2.5 py-1 text-sm outline-none transition-colors
+                       focus-visible:border-ring focus-visible:ring-3
+                       focus-visible:ring-ring/50
+                       disabled:pointer-events-none disabled:opacity-50"
+          >
+            <option value="+56">🇨🇱 +56</option>
+            <option value="+54">🇦🇷 +54</option>
+            <option value="+51">🇵🇪 +51</option>
+            <option value="+57">🇨🇴 +57</option>
+            <option value="+55">🇧🇷 +55</option>
+            <option value="+34">🇪🇸 +34</option>
+            <option value="+1">🇺🇸 +1</option>
+          </select>
+          <Input
+            id="telefono"
+            name="telefono"
+            type="tel"
+            inputMode="numeric"
+            placeholder="9 1234 5678"
+            value={formatearTelefono(campos.telefono)}
+            onChange={(e) => {
+              const soloDigitos = e.target.value.replace(/\D/g, "").slice(0, 12);
+              actualizarCampo("telefono", soloDigitos);
+              if (errores.telefono) {
+                setErrores((prev) => ({ ...prev, telefono: undefined }));
+              }
+            }}
+            aria-invalid={Boolean(errores.telefono)}
+            disabled={enviando}
+            className="flex-1 bg-white"
+          />
+        </div>
+        {errores.telefono && (
+          <p className="text-sm text-destructive">{errores.telefono}</p>
+        )}
       </div>
 
       <div className="flex flex-col gap-1.5">
@@ -182,10 +232,29 @@ export function ContactForm({ origen }: Props) {
           id="correo"
           name="correo"
           type="email"
+          placeholder="maria@empresa.com"
           value={campos.correo}
-          onChange={(e) => actualizarCampo("correo", e.target.value)}
+          onChange={(e) => {
+            actualizarCampo("correo", e.target.value);
+            if (errores.correo) {
+              // Limpiar el error solo cuando el valor empiece a ser válido
+              const esValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.target.value);
+              if (esValido) {
+                setErrores((prev) => ({ ...prev, correo: undefined }));
+              }
+            }
+          }}
+          onBlur={(e) => {
+            const valor = e.target.value.trim();
+            if (!valor) return; // campo vacío — el error lo maneja el submit
+            const esValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+            if (!esValido) {
+              setErrores((prev) => ({ ...prev, correo: "Ingresa un correo válido." }));
+            }
+          }}
           aria-invalid={Boolean(errores.correo)}
           disabled={enviando}
+          className="bg-white"
         />
         {errores.correo && <p className="text-sm text-destructive">{errores.correo}</p>}
       </div>
@@ -195,10 +264,17 @@ export function ContactForm({ origen }: Props) {
         <Input
           id="empresa"
           name="empresa"
+          placeholder="Mi Empresa Ltda."
           value={campos.empresa}
-          onChange={(e) => actualizarCampo("empresa", e.target.value)}
+          onChange={(e) => {
+            actualizarCampo("empresa", e.target.value);
+            if (errores.empresa && e.target.value.trim()) {
+              setErrores((prev) => ({ ...prev, empresa: undefined }));
+            }
+          }}
           aria-invalid={Boolean(errores.empresa)}
           disabled={enviando}
+          className="bg-white"
         />
         {errores.empresa && <p className="text-sm text-destructive">{errores.empresa}</p>}
       </div>
@@ -208,11 +284,12 @@ export function ContactForm({ origen }: Props) {
         <Textarea
           id="mensaje"
           name="mensaje"
+          placeholder="Cuéntanos qué te gustaría mejorar..."
           value={campos.mensaje}
           onChange={(e) => actualizarCampo("mensaje", e.target.value)}
           aria-invalid={Boolean(errores.mensaje)}
           disabled={enviando}
-          className="min-h-12"
+          className="min-h-12 bg-white"
         />
         {errores.mensaje && <p className="text-sm text-destructive">{errores.mensaje}</p>}
       </div>
