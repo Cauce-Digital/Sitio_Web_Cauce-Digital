@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { pilares } from "@/lib/pilares";
+import { HookSidebar } from "@/components/ui/HookSidebar";
 
 const quickLinks = [
   { label: "Servicios", href: "/servicios" },
@@ -41,6 +42,9 @@ export function Footer() {
             <p className="mt-4 text-sm text-text-secondary">
               {siteConfig.descripcion}
             </p>
+            <p className="mt-2 text-sm text-text-secondary">
+              Valdivia, Región de Los Ríos, Chile.
+            </p>
           </div>
 
           <div>
@@ -64,16 +68,15 @@ export function Footer() {
 
                 return [
                   enlace,
-                  ...pilares.map((pilar) => (
-                    <li key={pilar.slug}>
-                      <Link
-                        href={`/servicios/${pilar.slug}`}
-                        className="pl-3 text-sm text-text-secondary hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 rounded-md"
-                      >
-                        {pilar.nombre}
-                      </Link>
-                    </li>
-                  )),
+                  <li key="pilares-hook" className="pl-1">
+                    <HookSidebar
+                      label="Servicios"
+                      items={pilares.map((p) => ({ label: p.nombre, href: `/servicios/${p.slug}` }))}
+                      color="var(--color-primary)"
+                      dashed={true}
+                      className="mt-1"
+                    />
+                  </li>,
                 ];
               })}
             </ul>

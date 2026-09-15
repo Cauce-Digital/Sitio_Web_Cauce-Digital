@@ -5,6 +5,7 @@ export type Caso = {
   publicado: boolean;
   resumen: string;
   imagenPortada: string;
+  urlSitio?: string;
   origenAtribucion?: string;
   slug: string;
   contenido: string;

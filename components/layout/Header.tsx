@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { pilares } from "@/lib/pilares";
 
 const navItems = [
   { label: "Servicios", href: "/servicios" },
@@ -29,6 +31,27 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [oculto, setOculto] = useState(false);
   const ultimoScrollY = useRef(0);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [serviciosExpanded, setServiciosExpanded] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    function handleOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    }
+    function handleEscape(e: KeyboardEvent) {
+      if (e.key === "Escape") setDropdownOpen(false);
+    }
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   useEffect(() => {
     function manejarScroll() {
@@ -72,11 +95,61 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className={navLinkClassName}>
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            if (item.href !== "/servicios") {
+              return (
+                <Link key={item.href} href={item.href} className={navLinkClassName}>
+                  {item.label}
+                </Link>
+              );
+            }
+
+            return (
+              <div key="/servicios" className="relative" ref={dropdownRef}>
+                <button
+                  className={cn(navLinkClassName, "flex items-center gap-1")}
+                  aria-expanded={dropdownOpen}
+                  onMouseEnter={() => setDropdownOpen(true)}
+                  onMouseLeave={() => setDropdownOpen(false)}
+                  onClick={() => router.push("/servicios")}
+                >
+                  Servicios
+                  <ChevronDown className={cn("size-4 transition-transform duration-200", dropdownOpen && "rotate-180")} />
+                </button>
+
+                {dropdownOpen && (
+                  <div
+                    role="menu"
+                    onMouseEnter={() => setDropdownOpen(true)}
+                    onMouseLeave={() => setDropdownOpen(false)}
+                    className="absolute left-0 top-full z-50 w-52 rounded-xl border border-border bg-background py-2 shadow-lg"
+                  >
+                    <div className="absolute -top-2 left-0 right-0 h-2" />
+                    {pilares.map((pilar) => (
+                      <Link
+                        key={pilar.slug}
+                        href={`/servicios/${pilar.slug}`}
+                        role="menuitem"
+                        onClick={() => setDropdownOpen(false)}
+                        className="block px-4 py-2 text-sm text-text-secondary hover:bg-bg-alt hover:text-primary outline-none focus-visible:bg-bg-alt focus-visible:text-primary"
+                      >
+                        {pilar.nombre}
+                      </Link>
+                    ))}
+                    <div className="my-1 border-t border-border" />
+                    <Link
+                      href="/servicios"
+                      role="menuitem"
+                      onClick={() => setDropdownOpen(false)}
+                      className="block px-4 py-2 text-sm font-semibold text-primary hover:bg-bg-alt outline-none focus-visible:bg-bg-alt"
+                    >
+                      Ver todos los servicios
+                    </Link>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -98,16 +171,47 @@ export function Header() {
 
       {menuOpen && (
         <nav className="flex flex-col gap-1 border-t border-border bg-background px-4 py-4 md:hidden">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-              className={cn(navLinkClassName, "px-2 py-3")}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            if (item.href !== "/servicios") {
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={cn(navLinkClassName, "px-2 py-3")}
+                >
+                  {item.label}
+                </Link>
+              );
+            }
+
+            return (
+              <div key="/servicios" className="flex flex-col">
+                <button
+                  aria-expanded={serviciosExpanded}
+                  onClick={() => setServiciosExpanded((v) => !v)}
+                  className={cn(navLinkClassName, "flex items-center justify-between px-2 py-3")}
+                >
+                  Servicios
+                  <ChevronDown className={cn("size-4 transition-transform duration-200", serviciosExpanded && "rotate-180")} />
+                </button>
+                {serviciosExpanded && (
+                  <div className="flex flex-col gap-1 pl-4">
+                    {pilares.map((pilar) => (
+                      <Link
+                        key={pilar.slug}
+                        href={`/servicios/${pilar.slug}`}
+                        onClick={() => { setMenuOpen(false); setServiciosExpanded(false); }}
+                        className={cn(navLinkClassName, "px-2 py-2 font-normal text-text-secondary")}
+                      >
+                        {pilar.nombre}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </nav>
       )}
     </header>

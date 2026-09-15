@@ -23,9 +23,10 @@ export default function NosotrosPage() {
                 propone tecnología después.
               </h1>
               <p className="mt-4 text-base text-text-secondary md:text-lg">
-                No somos una agencia con muchos nombres y ningún rostro. Somos
-                un trabajo cercano, hecho con criterio, para que digitalizar
-                tu negocio deje de dar susto.
+                Cauce nace de la consolidación de experiencias en grandes
+                consultoras y empresas de innovación y desarrollo
+                tecnológico — traduciendo capacidades técnicas en valor de
+                negocio.
               </p>
             </ScrollReveal>
           </div>
@@ -50,30 +51,31 @@ export default function NosotrosPage() {
               Historia de Cauce
             </h2>
             <p className="text-base text-text-secondary">
-              Cauce nació de una observación simple: muchas pequeñas empresas
-              quieren dar el paso a lo digital, pero el mundo que debería
-              ayudarlas las asusta. Presupuestos que se inflan, promesas
-              grandilocuentes, un idioma lleno de tecnicismos y, al final, un
-              sitio o un sistema que en realidad no controlan — quedan
-              dependiendo de quien se los hizo para cualquier cambio.
+              Cauce nace de la consolidación de experiencias en grandes
+              consultoras y empresas de innovación y desarrollo
+              tecnológico — traduciendo capacidades técnicas en valor de
+              negocio, en organizaciones con los recursos para implementar
+              lo que fuera necesario.
             </p>
             <p className="text-base text-text-secondary">
-              Fundamos Cauce para hacerlo distinto. Creemos que digitalizarse
-              no debería significar quedar amarrado a nadie, ni pagar de más
-              por cosas que no se necesitan, ni sentirse tonto por no
-              entender palabras que nadie se molestó en explicar.
+              Desde ese lugar, algo se fue haciendo cada vez más evidente:
+              mientras las grandes empresas accedían a herramientas,
+              metodologías y talento especializado, las pequeñas quedaban
+              fuera de esa conversación. No por falta de necesidad — sino
+              porque nadie les hablaba en su idioma ni construía soluciones
+              a su escala.
             </p>
             <p className="text-base text-text-secondary">
-              Trabajamos con las herramientas de hoy —incluida la
-              inteligencia artificial, usada con criterio— para construir más
-              rápido y a un costo más justo, sin bajar la calidad. Y
-              aplicamos a cada proyecto una metodología propia, cuidada paso
-              a paso, en lugar de improvisar sobre la marcha.
+              Cauce existe para acortar esa brecha. Para poner a disposición
+              de pequeñas empresas y emprendedores las capacidades
+              tecnológicas que antes eran solo para las grandes — y
+              ayudarlos a sobrevivir la era digital, adaptarse a tiempos que
+              no dejan de cambiar y mantenerse vigentes. Y crecer, si ese es
+              su propósito.
             </p>
             <p className="text-base text-text-secondary">
-              Este mismo sitio es un ejemplo de eso: lo construimos con
-              nuestra propia forma de trabajar. Si te gusta cómo se ve, cómo
-              carga y cómo se siente, eso es exactamente lo que hacemos.
+              Porque las micro y pequeñas empresas sostienen la economía.
+              Y merecen las mismas herramientas.
             </p>
           </ScrollReveal>
         </div>
@@ -82,7 +84,7 @@ export default function NosotrosPage() {
       <section className="mx-auto max-w-6xl px-4 py-section-sm md:px-6 md:py-section-md lg:py-section-lg">
         <ScrollReveal className="flex max-w-2xl flex-col gap-4">
           <h2 className="font-heading text-h2 md:text-h2-lg font-semibold text-text">
-            Enfoque de trabajo
+            Cómo trabajamos
           </h2>
           <p className="text-base text-text-secondary">
             Trabajamos como te gustaría que trabajara alguien de confianza:

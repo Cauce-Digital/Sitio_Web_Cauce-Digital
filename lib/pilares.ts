@@ -4,88 +4,73 @@ import type { Pilar } from "@/lib/types";
 // coincide con /servicios y con ResumenServicios.tsx de la Home — no reordenar.
 export const pilares: Pilar[] = [
   {
-    nombre: "Diagnóstico Digital",
-    slug: "diagnostico-digital",
+    nombre: "Consultoría Digital",
+    slug: "consultoria-digital",
     imagen: "/images/cauce_servicios_01.jpg",
     promesa:
-      "Antes de invertir un peso en tecnología, ten claro qué te conviene digitalizar, en qué orden y por qué.",
+      "Antes de invertir un peso en tecnología, ten claro qué te conviene digitalizar, en qué orden y por qué — con un diagnóstico exhaustivo y un plan de acción documentado.",
     aQuienLeSirve:
-      "Si no sabes por dónde partir a digitalizarte, o te sientes perdido en el proceso.",
+      "Si quieres entender a fondo tu situación digital actual antes de tomar decisiones o invertir en herramientas.",
     queResuelve:
-      'La mayoría de las PYMEs siente que "debería digitalizarse", pero no sabe por dónde partir: compra una herramienta que después no usa, o sigue postergando por miedo a equivocarse. El problema no es falta de ganas, es falta de un mapa.\n\nEl Diagnóstico Digital te da ese mapa. Miramos juntos cómo funciona hoy tu negocio —cómo vendes, qué haces a mano, dónde se te va el tiempo, qué riesgos corres si sigues igual— y salimos con un plan de acción claro: qué conviene digitalizar primero, con qué herramientas y qué esperar de cada paso. Sin tecnicismos y sin venderte nada que no necesites.\n\nEs, además, la forma más simple y económica de empezar a trabajar con nosotros: ideal si tu empresa es pequeña, si el mundo digital te genera dudas o si te sientes perdido en el proceso. No necesitas tenerlo todo claro para dar el primer paso; justamente para eso está este servicio.',
+      "La mayoría de las PYMEs siente que 'debería digitalizarse', pero no sabe por dónde partir: compra una herramienta que después no usa, o sigue postergando por miedo a equivocarse. El problema no es falta de ganas, es falta de un mapa.\n\nLa Consultoría Digital te da ese mapa. Revisamos en profundidad cómo funciona tu negocio hoy: los procesos que sigues, las herramientas que usas, los flujos de trabajo y dónde están las oportunidades reales de mejora. Todo eso se sintetiza en un informe con hallazgos, herramientas recomendadas y un plan de acción priorizado.\n\nEl resultado es tuyo: puedes implementarlo con nosotros, con otro proveedor o por tu cuenta. No te vendemos la solución — te damos la claridad para decidir bien.",
     formulaTrabajo: [
       {
-        titulo: "Escuchar y entender",
+        titulo: "Levantamiento del negocio",
         texto:
-          "Nos tomamos el tiempo de conocer tu negocio de verdad: cómo vendes hoy, qué procesos haces a mano, qué te quita tiempo y cuál es tu nivel de comodidad con la tecnología. Escuchar bien es la mitad del trabajo.",
+          "Nos tomamos el tiempo de conocer tu operación de verdad: cómo vendes, qué procesos haces a mano, qué herramientas usas, cómo fluye la información y dónde se traba el trabajo.",
       },
       {
-        titulo: "Reflexionar y detectar oportunidades",
+        titulo: "Análisis y detección de oportunidades",
         texto:
-          "Con eso claro, identificamos dónde están las mejoras que más te sirven y qué riesgos corres si sigues igual — siempre a la medida de tu realidad, no de un manual.",
+          "Identificamos brechas, ineficiencias y oportunidades concretas de mejora — siempre a la medida de tu realidad, no de un manual genérico.",
       },
       {
-        titulo: "Recomendar un camino",
+        titulo: "Informe y plan de acción",
         texto:
-          "Preparamos un plan de acción priorizado con las herramientas que mejor calzan contigo, muchas veces gratuitas o de bajo costo para partir. Nada sobredimensionado: si tu caso se resuelve simple, te lo decimos simple.",
+          "Entregamos un documento con los hallazgos, las herramientas recomendadas y un plan priorizado. Claro, accionable y tuyo — lo implementas como mejor te convenga.",
       },
     ],
     // Sin caso propio aún — no inventar. La landing omite el bloque de
     // prueba/confianza por completo cuando este campo no está definido.
-    seoTitulo: "Diagnóstico Digital para PYMEs: por dónde partir | Cauce Digital",
+    seoTitulo: "Consultoría Digital para PYMEs: diagnóstico y plan de acción | Cauce Digital",
     seoDescripcion:
-      "Te ayudamos a saber qué digitalizar primero y por qué, con un plan de acción a la medida de tu presupuesto y sin tecnicismos. Primera conversación sin costo. Cauce Digital, Valdivia.",
+      "Revisamos tu operación, detectamos oportunidades y te entregamos un plan de acción documentado. Sin compromiso de compra. Cauce Digital, Valdivia.",
   },
   {
     nombre: "Presencia Digital",
     slug: "presencia-digital",
     imagen: "/images/cauce_servicios_02.jpg",
     promesa:
-      "Un sitio web o canal de venta que te encuentra tu cliente, se ve profesional y queda 100% a tu nombre desde el primer día.",
+      "Tu espacio propio en internet: un sitio o canal de venta donde tus clientes te encuentran, confían en ti y te contactan o compran sin fricción.",
     aQuienLeSirve:
-      "Si tu negocio \"existe\" solo en redes prestadas o tu sitio actual no es realmente tuyo.",
+      "Si tu negocio existe solo en redes prestadas o necesitas un canal digital propio que te represente y trabaje por ti.",
     queResuelve:
-      'Muchas PYMEs "existen" solo en redes sociales prestadas: si mañana cambia el algoritmo o te cierran la cuenta, desapareces. O tienen un sitio viejo que nadie mantiene y que en realidad controla la agencia que lo hizo.\n\nPresencia Digital resuelve eso: te damos un espacio propio en internet —tu sitio, tu dominio, tu catálogo— construido para que un cliente que te busca te encuentre y te contacte o te compre sin fricción. Y lo entregamos a nombre de tu empresa, no del nuestro. Nunca quedas amarrado a nadie para hacer un cambio.',
+      "Muchas PYMEs 'existen' solo en redes sociales prestadas: si cambia el algoritmo o cierran la cuenta, desaparecen. O tienen un sitio viejo que nadie mantiene y que en realidad controla quien lo hizo.\n\nPresencia Digital resuelve eso: un espacio propio en internet — tu sitio, tu dominio, tu catálogo — donde un cliente que te busca te encuentra, conoce tus servicios, confía en lo que ofreces y puede contactarte o comprarte sin fricción. Cauce administra la arquitectura por ti y puede traspasártela cuando quieras. Todo es de tu empresa desde el primer día.",
     formulaTrabajo: [
       {
-        titulo: "Levantamiento del negocio",
+        titulo: "Levantamiento",
         texto:
-          "Entendemos a quién le vendes y qué tiene que lograr el sitio: ¿mostrar catálogo?, ¿recibir cotizaciones?, ¿captar contactos? Revisamos qué ya tienes (dominio, redes, fotos, textos).",
+          "Entendemos a quién le vendes y qué tiene que lograr el sitio. Revisamos lo que ya tienes.",
       },
       {
-        titulo: "Alcance por escrito",
+        titulo: "Alcance acordado",
         texto:
-          "Antes de programar una sola línea, acordamos qué páginas y qué funciones incluye, qué NO incluye, plazo y precio. Sin sorpresas después.",
+          "Definimos por escrito qué incluye, qué no incluye, plazo y precio. Sin sorpresas.",
       },
       {
-        titulo: "Estructura y recorrido",
+        titulo: "Construcción con avances",
         texto:
-          "Definimos cómo navega el visitante desde que llega hasta que te contacta o compra, y montamos la base de datos donde vivirá tu información (productos, cotizaciones, mensajes).",
+          "Desarrollamos por partes y te mostramos el sitio funcionando antes de darlo por terminado.",
       },
       {
-        titulo: "Todo se crea a tu nombre",
+        titulo: "Control de calidad",
         texto:
-          "Desde el día uno registramos las cuentas (dominio, hosting, base de datos) como propiedad de tu empresa. Lo que construimos vive en tu terreno, no en el nuestro.",
+          "Probamos de punta a punta antes de publicar: formularios, correos, versión móvil y seguridad.",
       },
       {
-        titulo: "Construcción con avances que revisas",
+        titulo: "Publicación y entrega",
         texto:
-          "Desarrollamos por partes y te mostramos el sitio funcionando en una dirección de prueba. Nada se da por terminado sin tu visto bueno.",
-      },
-      {
-        titulo: "Pruebas y control de calidad",
-        texto:
-          "Antes de publicar probamos el sitio de punta a punta (que el formulario llegue, que el correo salga, que se vea bien en el celular) y hacemos una revisión interna, con nuestras propias prácticas de control de calidad, para confirmar que todo quede bien configurado y sin puertas abiertas por descuido.",
-      },
-      {
-        titulo: "Publicación y entrega de llaves",
-        texto:
-          "Conectamos tu dominio, verificamos el candado de seguridad (SSL) y te entregamos todos los accesos. El sitio queda bajo tu control.",
-      },
-      {
-        titulo: "Acompañamiento inicial",
-        texto:
-          "Un período acordado post-lanzamiento para ajustar cualquier detalle con calma.",
+          "Conectamos tu dominio y te entregamos todos los accesos. El sitio queda bajo tu control — nosotros lo administramos por ti y te lo traspasamos cuando quieras.",
       },
     ],
     // Proxy del caso IHM hasta contar con testimonio autorizado — reemplazar
@@ -101,45 +86,35 @@ export const pilares: Pilar[] = [
     slug: "gestion-digital",
     imagen: "/images/cauce_servicios_03.jpg",
     promesa:
-      "Que las tareas repetitivas de tu negocio pasen a hacerse solas, para que tu tiempo vuelva a lo importante.",
-    aQuienLeSirve: "Si hay tareas repetitivas que hoy haces a mano y te quitan tiempo.",
+      "Incorpora herramientas de gestión, ordena tus procesos y captura los datos de tu negocio — para que operar sea más fácil y decidir más claro.",
+    aQuienLeSirve: "Si hay tareas que hoy haces a pura mano y memoria, o si tu información vive regada y es difícil de consultar.",
     queResuelve:
-      'Hay trabajo que hoy haces a pura mano y memoria: avisar por WhatsApp uno por uno, copiar datos de un lado a otro, revisar planillas para no olvidar un pedido, responder siempre lo mismo. Funciona… hasta que crece el volumen, se te pasa algo o la persona que "sabía cómo era" no está.\n\nGestión Digital ordena y automatiza ese trabajo operativo. Tomamos el proceso que hoy te quita tiempo y lo dejamos funcionando con menos esfuerzo: avisos automáticos, tareas que se disparan solas cuando corresponde, información que deja de vivir en la cabeza de alguien y pasa a estar ordenada. La idea no es llenarte de tecnología, es que el negocio funcione con menos fricción.',
+      "Hay trabajo que hoy funciona a pura memoria y esfuerzo manual: avisar por WhatsApp uno por uno, copiar datos de un lado a otro, revisar planillas para no olvidar un pedido. Funciona… hasta que crece el volumen o la persona que 'sabía cómo era' no está.\n\nGestión Digital incorpora las herramientas y los procesos que tu negocio necesita para operar con menos fricción: un CRM para llevar tus clientes, una base de datos ordenada con Airtable u otra plataforma, automatizaciones que reemplazan el aviso manual, KPIs que te muestran cómo vas. La idea no es llenarte de tecnología — es que el negocio funcione mejor con lo que ya tienes y con lo que tenga sentido agregar.",
     formulaTrabajo: [
       {
         titulo: "Entender cómo trabajas hoy",
         texto:
-          "Antes de automatizar nada, miramos el proceso real paso a paso: quién hace qué, en qué orden, dónde se traba y qué te ha costado eso (tiempo, errores, cosas que se caen). No se puede mejorar lo que no se entiende bien.",
+          "Miramos el proceso real paso a paso: quién hace qué, dónde se traba y qué te ha costado eso.",
       },
       {
-        titulo: "Acotar un objetivo claro",
+        titulo: "Definir el objetivo",
         texto:
-          "Elegimos un área concreta y definimos qué se va a automatizar y qué no —cuántos avisos, con qué frecuencia, para qué necesidad real del negocio—. Acotar bien es lo que evita que el proyecto se infle sin control.",
+          "Elegimos un área concreta y acordamos qué se mejora y qué no — para que el proyecto no se infle sin control.",
       },
       {
         titulo: "Ordenar la información base",
         texto:
-          "Definimos qué datos son clave, cómo se relacionan y dónde van a vivir, para que lo que construyamos se pare sobre terreno firme y no sobre una planilla desordenada.",
+          "Definimos qué datos son clave, cómo se relacionan y dónde van a vivir.",
       },
       {
-        titulo: "Construir y conectar las herramientas",
+        titulo: "Construir e integrar",
         texto:
-          'Levantamos la pieza que hace el trabajo y conectamos los servicios para que "cuando pasa X, ocurre Y" sin que nadie tenga que acordarse: por ejemplo, un aviso automático por correo o WhatsApp cada vez que entra un pedido o una cotización.',
-      },
-      {
-        titulo: "Elegir herramientas a tu medida",
-        texto:
-          "Preferimos apoyarnos en herramientas que tú también puedas usar y mantener (como Airtable o ClickUp) antes que en sistemas caros y complejos que no necesitas. Si tu caso se resuelve simple, se resuelve simple.",
-      },
-      {
-        titulo: "Probar que dispara cuando debe",
-        texto:
-          "Antes de dejar algo andando, lo revisamos y probamos internamente para confirmar que se activa en el momento correcto —y solo en ese—. Una automatización mal hecha molesta más que ayuda; por eso este control de calidad interno no se salta.",
+          "Levantamos las herramientas y las conectamos para que el trabajo fluya sin que nadie tenga que acordarse de hacerlo.",
       },
       {
         titulo: "Entrega con capacitación",
         texto:
-          'No te dejamos con algo que "anda solo" pero que no sabes mirar: incluye una reunión para verlo funcionando, un manual de uso paso a paso y acompañamiento de seguimiento para los primeros días.',
+          "No dejamos nada que 'ande solo' pero no sepas usar: reunión de entrega, manual y acompañamiento inicial incluidos.",
       },
     ],
     // Caso IHM (faceta de notificaciones) — no presentar como "app de gestión
@@ -155,35 +130,30 @@ export const pilares: Pilar[] = [
     slug: "decisiones-digitales",
     imagen: "/images/cauce_servicios_04.jpg",
     promesa:
-      "Ordena la información de tu negocio para que tomar decisiones deje de ser adivinar y pase a ser mirar.",
-    aQuienLeSirve: "Si tu información del negocio está dispersa y decidir se siente como adivinar.",
+      "Transforma la información dispersa de tu negocio en algo consultable, claro y útil para decidir.",
+    aQuienLeSirve: "Si ya tienes una base de datos o infraestructura de datos y quieres visualizar lo que está pasando en tu negocio.",
     queResuelve:
-      "En muchos negocios la información importante está regada: un poco en WhatsApp, otro poco en cuadernos, en la memoria del dueño, en planillas que solo una persona entiende. Con los datos así, decidir es adivinar — y cuando quieres revisar cómo va algo, no hay dónde mirar.\n\nDecisiones Digitales ordena esa información dispersa y la deja en un lugar consultable y tuyo. Capturamos bien el dato desde su origen, lo estructuramos para que tenga sentido y lo dejamos de forma que puedas mirarlo y entender qué está pasando en tu negocio. A veces lo más valioso aparece ahí: métricas que no sabías que podías medir, con datos que ya tenías sin usar.",
+      "En muchos negocios la información importante está regada: un poco en WhatsApp, otro poco en planillas, en la memoria del dueño. Con los datos así, decidir es adivinar.\n\nDecisiones Digitales es para quienes ya tienen una infraestructura de datos — o están construyéndola con Gestión Digital — y quieren dar el siguiente paso: visualizar lo que está pasando, detectar patrones y tomar decisiones con respaldo real. Dashboards y reportes a tu medida, con herramientas que tú mismo puedes consultar y mantener.",
     formulaTrabajo: [
       {
-        titulo: "Partir de la decisión, no del dato",
+        titulo: "Partir de la decisión",
         texto:
-          "Primero entendemos qué necesitas saber o decidir y qué esperas lograr con eso. Recién ahí definimos qué dato hace falta capturar — no al revés. Ojalá con una forma de medir si mejoró.",
-      },
-      {
-        titulo: "Descubrir lo que el dato ya te dice",
-        texto:
-          "Muchas veces, con la información que ya generas, se pueden mirar cosas nuevas: relaciones y patrones que no habías considerado. Parte del trabajo es mostrarte ese valor escondido.",
+          "Primero entendemos qué necesitas saber. Recién ahí definimos qué dato hace falta y cómo capturarlo.",
       },
       {
         titulo: "Ordenar la información base",
         texto:
-          "Definimos cuáles son los datos clave, cómo se relacionan y cómo se capturan, y los dejamos normalizados —limpios y consistentes— para que lo que veas después sea confiable y no un enredo.",
+          "Limpiamos y normalizamos los datos para que lo que veas después sea confiable.",
       },
       {
-        titulo: "Dejarlo donde puedas mirarlo tú",
+        titulo: "Construir el dashboard",
         texto:
-          "Preferimos herramientas que tú mismo puedas consultar y mantener (como Airtable, Notion o ClickUp) antes que sistemas caros y complejos. No te vendemos un tablero sofisticado que no vas a usar: buscamos que la información te sirva de verdad, a tu escala.",
+          "Montamos una vista clara de lo que importa — sin sofisticación innecesaria, con herramientas que puedas usar tú.",
       },
       {
-        titulo: "Revisión de calidad del dato",
+        titulo: "Revisión de calidad",
         texto:
-          "Antes de darlo por bueno, revisamos internamente que la información entre completa, sin duplicados y bien ordenada. Una decisión vale lo que vale el dato que la sostiene.",
+          "Verificamos que la información entre completa y sin duplicados. Una decisión vale lo que vale el dato que la sostiene.",
       },
     ],
     // Caso IHM (faceta de datos) — los portales en Notion/Airtable de otros

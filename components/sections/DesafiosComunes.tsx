@@ -3,18 +3,12 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 const desafios = [
   {
     cita: "Siento que todo se está digitalizando y mi negocio se va quedando atrás.",
-    respuesta:
-      "Es una preocupación real, no una exageración. Digitalizarse no es seguir una moda: es no perder a los clientes que hoy buscan, comparan y deciden de otra forma.",
   },
   {
-    cita: "Todo el mundo habla de digitalizarse, de IA, de automatizar… pero no sé cómo ayudaría a mi negocio.",
-    respuesta:
-      "Es entendible: mucho ruido, poca claridad. El valor no está en la palabra de moda, está en lo concreto — facilitar tu operación del día a día y tomar mejores decisiones con la información que tu propio negocio ya genera. Una foto más clara de cómo estás hoy, dónde están las oportunidades de mejora y qué conviene hacer primero. Eso buscamos, no sumar tecnología por sumarla.",
+    cita: "Todo el mundo habla de digitalizarse, de IA, de automatizar… pero no sé cómo ayudaría a mi negocio. Además, no sabría por dónde comenzar.",
   },
   {
     cita: "Dudo de que un consultor entienda de verdad cómo funciona lo mío.",
-    respuesta:
-      "Cada negocio opera a su manera. Por eso nuestro compromiso parte por escucharte y conversar contigo — entender cómo funciona lo tuyo antes que nada — para construir juntos soluciones que de verdad le sirvan a tu negocio. Nada de recetas genéricas.",
   },
 ];
 
@@ -33,10 +27,19 @@ export function DesafiosComunes() {
             <p className="font-heading text-base italic text-text">
               &ldquo;{desafio.cita}&rdquo;
             </p>
-            <p className="text-sm text-text-secondary">{desafio.respuesta}</p>
           </ScrollReveal>
         ))}
       </div>
+
+      <ScrollReveal className="mt-8">
+        <p className="text-base text-text-secondary">
+          Podemos resolver estas y otras dudas con una{" "}
+          <a href="/contacto" className="font-semibold text-primary hover:text-primary-hover underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-primary-light rounded-md">
+            conversación sincera
+          </a>
+          .
+        </p>
+      </ScrollReveal>
     </section>
   );
 }

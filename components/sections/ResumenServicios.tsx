@@ -64,7 +64,7 @@ export function ResumenServicios() {
             href="/servicios"
             className="text-sm font-semibold text-primary outline-none hover:text-primary-hover focus-visible:ring-2 focus-visible:ring-primary-light rounded-md"
           >
-            Ver todos los servicios →
+            Ver todos los servicios
           </Link>
         </ScrollReveal>
       </div>

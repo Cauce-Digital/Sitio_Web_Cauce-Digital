@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { SitioWebButton } from "@/components/portafolio/SitioWebButton";
 import { getCasoBySlug, getCasosPublicados, parsearBloquesCaso } from "@/lib/content";
 
 // Regla dura (Contrato #7 §6): solo los casos publicados generan ruta.
@@ -65,6 +66,8 @@ export default async function CasoPage({
             priority
           />
         </div>
+
+        {caso.urlSitio && <SitioWebButton url={caso.urlSitio} />}
 
         <div className="mt-10 max-w-3xl space-y-10">
           {bloques.map((bloque) => (
