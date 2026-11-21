@@ -23,6 +23,11 @@ const workSans = Work_Sans({
 export const metadata: Metadata = {
   title: siteConfig.nombre,
   description: siteConfig.descripcion,
+  // Provisorio: noindex/nofollow mientras el sitio no sea indexable
+  // (misma bandera que app/robots.ts).
+  robots: siteConfig.sitioIndexable
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
