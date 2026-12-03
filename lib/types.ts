@@ -1,3 +1,6 @@
+import type { LucideIcon } from "lucide-react";
+import type { Capacidad, Sector } from "@/lib/etiquetas";
+
 export type Caso = {
   titulo: string;
   cliente: string;
@@ -6,7 +9,9 @@ export type Caso = {
   resumen: string;
   imagenPortada: string;
   urlSitio?: string;
-  origenAtribucion?: string;
+  servicios: SlugServicio[]; // ≥1; el primero es el servicio principal
+  sector: Sector; // lista cerrada (lib/etiquetas.ts)
+  capacidades?: Capacidad[]; // opcional, lista cerrada (lib/etiquetas.ts)
   slug: string;
   contenido: string;
 };
@@ -25,15 +30,23 @@ export type FormulaTrabajoItem = {
   texto: string;
 };
 
-export type Pilar = {
+export type SlugServicio =
+  | "presencia-digital"
+  | "marketing-digital"
+  | "operacion-digital"
+  | "formalizacion-turistica";
+
+export type Servicio = {
   nombre: string;
-  slug: string;
+  slug: SlugServicio;
   imagen: string;
+  icono: LucideIcon;
   promesa: string; // encabezado, 1 línea
   aQuienLeSirve: string; // 1 línea, para el índice /servicios
   queResuelve: string;
-  formulaTrabajo: FormulaTrabajoItem[]; // largo variable entre pilares — no asumir un # fijo
-  pruebaConfianza?: string; // opcional — no todos los pilares tienen caso aún
+  alcanceHoy: string; // qué incluye el servicio hoy (se muestra desde R8c)
+  formulaTrabajo: FormulaTrabajoItem[]; // largo variable entre servicios — no asumir un # fijo
+  pruebaConfianza?: string; // opcional — no todos los servicios tienen caso aún
   seoTitulo: string;
   seoDescripcion: string;
 };

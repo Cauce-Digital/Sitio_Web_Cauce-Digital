@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import type { Caso, Articulo } from "@/lib/types";
+import { SLUGS_SERVICIOS } from "@/lib/servicios";
+import { CAPACIDADES, SECTORES } from "@/lib/etiquetas";
 
 const CASOS_DIR = path.join(process.cwd(), "content/casos");
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
@@ -24,11 +26,11 @@ function getSlugsDeArchivosMarkdown(directorio: string): string[] {
     .map((archivo) => archivo.replace(/\.md$/, ""));
 }
 
-export function getCasoBySlug(slug: string): Caso {
-  const raw = fs.readFileSync(path.join(CASOS_DIR, `${slug}.md`), "utf-8");
-  const { data, content } = matter(raw);
-
-  const camposFaltantes = ["titulo", "fecha", "publicado"].filter(
+// Valida el frontmatter de un caso. Lanza un error (y por lo tanto falla el
+// build) si falta un campo obligatorio o si algún valor no está en las listas
+// cerradas: evita publicar un caso con etiquetas inventadas por accidente.
+function validarFrontmatterCaso(slug: string, data: Record<string, unknown>): void {
+  const camposFaltantes = ["titulo", "fecha", "publicado", "servicios", "sector"].filter(
     (campo) => data[campo] === undefined
   );
   if (camposFaltantes.length > 0) {
@@ -36,6 +38,48 @@ export function getCasoBySlug(slug: string): Caso {
       `Caso "${slug}" tiene frontmatter incompleto: falta ${camposFaltantes.join(", ")}`
     );
   }
+
+  const serviciosDelCaso = data.servicios;
+  if (!Array.isArray(serviciosDelCaso) || serviciosDelCaso.length === 0) {
+    throw new Error(
+      `Caso "${slug}": "servicios" debe ser una lista con al menos un servicio (el primero es el principal)`
+    );
+  }
+  const serviciosInvalidos = serviciosDelCaso.filter(
+    (servicio) => !(SLUGS_SERVICIOS as readonly unknown[]).includes(servicio)
+  );
+  if (serviciosInvalidos.length > 0) {
+    throw new Error(
+      `Caso "${slug}": servicios inválidos (${serviciosInvalidos.join(", ")}). Válidos: ${SLUGS_SERVICIOS.join(", ")}`
+    );
+  }
+
+  if (!(SECTORES as readonly unknown[]).includes(data.sector)) {
+    throw new Error(
+      `Caso "${slug}": sector inválido (${String(data.sector)}). Válidos: ${SECTORES.join(", ")}`
+    );
+  }
+
+  if (data.capacidades !== undefined) {
+    if (!Array.isArray(data.capacidades)) {
+      throw new Error(`Caso "${slug}": "capacidades" debe ser una lista`);
+    }
+    const capacidadesInvalidas = data.capacidades.filter(
+      (capacidad) => !(CAPACIDADES as readonly unknown[]).includes(capacidad)
+    );
+    if (capacidadesInvalidas.length > 0) {
+      throw new Error(
+        `Caso "${slug}": capacidades inválidas (${capacidadesInvalidas.join(", ")}). Válidas: ${CAPACIDADES.join(", ")}`
+      );
+    }
+  }
+}
+
+export function getCasoBySlug(slug: string): Caso {
+  const raw = fs.readFileSync(path.join(CASOS_DIR, `${slug}.md`), "utf-8");
+  const { data, content } = matter(raw);
+
+  validarFrontmatterCaso(slug, data);
 
   return {
     ...data,

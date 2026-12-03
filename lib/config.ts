@@ -15,10 +15,24 @@ export const siteConfig = {
   // NEXT_PUBLIC_SITE_INDEXABLE="true" en Vercel y redeployando (al ser
   // NEXT_PUBLIC_, el valor se fija en build time). Cualquier otro valor = bloqueado.
   sitioIndexable: process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true",
-  // "Nuestras herramientas" (Copy Home R3 §6) — apagada al lanzar, sin logos.
-  // Encender y cargar `lista` queda diferido a una rebanada posterior.
+  // Logos de "Nuestras herramientas" (Copy Home R3 §6). Sin logos por ahora:
+  // cargar `lista` queda diferido a una rebanada posterior. Si la sección se
+  // muestra o no lo decide `home.recursosVisible` (fuente única).
   herramientas: {
-    habilitado: false,
     lista: [] as { nombre: string; logo: string }[],
+  },
+  // Interruptores de contenido (Esquema de Backend #5, §3b): se cambian aquí,
+  // sin tocar ningún otro archivo.
+  home: {
+    // Sección "Nuestras herramientas" de la Home. Apagada al lanzar.
+    recursosVisible: false,
+  },
+  portafolio: {
+    // Qué tipos de etiqueta se muestran en las tarjetas de caso (R8d).
+    etiquetasVisibles: ["sector", "capacidades"],
+  },
+  productos: {
+    // /productos llega en R8f; todavía no hay página que lea esta clave.
+    visible: false,
   },
 } as const;

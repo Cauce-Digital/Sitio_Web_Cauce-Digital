@@ -4,9 +4,9 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 // Nombre visible "Nuestras herramientas" (Copy Home R3 §6). El nombre de
 // archivo se mantiene por convención del proyecto (§ alcance R3).
-// Apagada por config al lanzar: siteConfig.herramientas.habilitado === false.
+// Apagada por config al lanzar: siteConfig.home.recursosVisible === false.
 export function RecursosDisposicion() {
-  if (!siteConfig.herramientas.habilitado) return null;
+  if (!siteConfig.home.recursosVisible) return null;
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-section-sm md:px-6 md:py-section-md lg:py-section-lg">

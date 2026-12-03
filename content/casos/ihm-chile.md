@@ -6,6 +6,9 @@ publicado: true
 resumen: "De un negocio de importaciones que vivía del boca a boca a una presencia digital autoadministrada: marca confiable y un canal para captar clientes."
 imagenPortada: "/images/casos/ihm-chile/portada.png"
 urlSitio: "https://ihmchile.com/"
+sector: "Importación"
+servicios: [presencia-digital, operacion-digital]
+capacidades: ["Sitio web", "Gestión operativa"]
 ---
 
 ## La necesidad del cliente

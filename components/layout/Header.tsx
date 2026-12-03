@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { pilares } from "@/lib/pilares";
+import { servicios } from "@/lib/servicios";
 
 const navItems = [
   { label: "Servicios", href: "/servicios" },
@@ -125,15 +125,15 @@ export function Header() {
                     className="absolute left-0 top-full z-50 w-52 rounded-xl border border-border bg-background py-2 shadow-lg"
                   >
                     <div className="absolute -top-2 left-0 right-0 h-2" />
-                    {pilares.map((pilar) => (
+                    {servicios.map((servicio) => (
                       <Link
-                        key={pilar.slug}
-                        href={`/servicios/${pilar.slug}`}
+                        key={servicio.slug}
+                        href={`/servicios/${servicio.slug}`}
                         role="menuitem"
                         onClick={() => setDropdownOpen(false)}
                         className="block px-4 py-2 text-sm text-text-secondary hover:bg-bg-alt hover:text-primary outline-none focus-visible:bg-bg-alt focus-visible:text-primary"
                       >
-                        {pilar.nombre}
+                        {servicio.nombre}
                       </Link>
                     ))}
                     <div className="my-1 border-t border-border" />
@@ -197,14 +197,14 @@ export function Header() {
                 </button>
                 {serviciosExpanded && (
                   <div className="flex flex-col gap-1 pl-4">
-                    {pilares.map((pilar) => (
+                    {servicios.map((servicio) => (
                       <Link
-                        key={pilar.slug}
-                        href={`/servicios/${pilar.slug}`}
+                        key={servicio.slug}
+                        href={`/servicios/${servicio.slug}`}
                         onClick={() => { setMenuOpen(false); setServiciosExpanded(false); }}
                         className={cn(navLinkClassName, "px-2 py-2 font-normal text-text-secondary")}
                       >
-                        {pilar.nombre}
+                        {servicio.nombre}
                       </Link>
                     ))}
                   </div>

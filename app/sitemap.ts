@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { pilares } from "@/lib/pilares";
+import { servicios } from "@/lib/servicios";
 import { getCasosPublicados } from "@/lib/content";
 
 const BASE_URL = "https://caucedigital.cl";
@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const rutasEstaticas: MetadataRoute.Sitemap = [
     { url: BASE_URL },
     { url: `${BASE_URL}/servicios` },
-    ...pilares.map((pilar) => ({ url: `${BASE_URL}/servicios/${pilar.slug}` })),
+    ...servicios.map((servicio) => ({ url: `${BASE_URL}/servicios/${servicio.slug}` })),
     { url: `${BASE_URL}/portafolio` },
     { url: `${BASE_URL}/nosotros` },
     { url: `${BASE_URL}/contacto` },

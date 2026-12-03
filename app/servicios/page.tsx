@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ServicioCard } from "@/components/cards/ServicioCard";
-import { pilares } from "@/lib/pilares";
+import { servicios } from "@/lib/servicios";
 
 export const metadata: Metadata = {
   title: "Nuestros servicios | Cauce Digital",
-  description:
-    "Los cuatro pilares con los que ayudamos a las PYMEs a digitalizarse: diagnóstico, presencia, gestión y decisiones basadas en datos.",
+  description: "TODO-COPY: descripción SEO del índice de servicios.",
 };
 
 export default function ServiciosPage() {
@@ -24,8 +23,8 @@ export default function ServiciosPage() {
           </p>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {pilares.map((pilar) => (
-              <ServicioCard key={pilar.slug} pilar={pilar} />
+            {servicios.map((servicio) => (
+              <ServicioCard key={servicio.slug} servicio={servicio} />
             ))}
           </div>
         </div>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { pilares } from "@/lib/pilares";
+import { servicios } from "@/lib/servicios";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function ResumenServicios() {
@@ -14,19 +14,19 @@ export function ResumenServicios() {
         </ScrollReveal>
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {pilares.map((pilar) => {
-            const [primeraPalabra, ...restoPalabras] = pilar.nombre.split(" ");
+          {servicios.map((servicio) => {
+            const [primeraPalabra, ...restoPalabras] = servicio.nombre.split(" ");
 
             return (
-            <ScrollReveal key={pilar.slug}>
+            <ScrollReveal key={servicio.slug}>
               <Link
-                href={`/servicios/${pilar.slug}`}
-                className="pilar-card group relative block h-48 overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2"
+                href={`/servicios/${servicio.slug}`}
+                className="servicio-card group relative block h-48 overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2"
               >
                 {/* Frente: imagen + título, visible en reposo */}
                 <div className="absolute inset-0">
                   <Image
-                    src={pilar.imagen}
+                    src={servicio.imagen}
                     alt=""
                     fill
                     className="object-cover"
@@ -45,12 +45,12 @@ export function ResumenServicios() {
                 </div>
 
                 {/* Panel: sube desde abajo al hacer hover/focus, cubre la imagen */}
-                <div className="pilar-card__panel absolute inset-0 flex flex-col justify-center gap-3 bg-card p-6">
+                <div className="servicio-card__panel absolute inset-0 flex flex-col justify-center gap-3 bg-card p-6">
                   <h3 className="card__title font-heading text-h3 font-semibold text-primary">
-                    {pilar.nombre}
+                    {servicio.nombre}
                   </h3>
                   <p className="card__description text-sm text-text-secondary">
-                    {pilar.promesa}
+                    {servicio.promesa}
                   </p>
                 </div>
               </Link>

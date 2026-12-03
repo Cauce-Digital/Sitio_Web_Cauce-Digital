@@ -24,6 +24,14 @@
   --color-text: var(--foreground);
   --color-text-secondary: var(--text-secondary);
 
+  /* R8a — Tokens de etiquetas y fondo sutil (Brief #4, Anexo A). Valores
+     literales: generan utilidades bg-primary-subtle, bg-tag-sector-bg, etc. */
+  --color-primary-subtle: #f1f8fd;
+  --color-tag-sector-bg: #e8f1f2;
+  --color-tag-sector-text: #346165;
+  --color-tag-capacidad-bg: #eef0f1;
+  --color-tag-capacidad-text: #40484f;
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -181,6 +189,13 @@
   html {
     @apply font-sans;
   }
+  /* R8a — H1–H3 siempre en Lora (--font-heading), sin depender de que cada
+     título lleve la clase font-heading a mano. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
 }
 
 @layer components {
@@ -193,19 +208,19 @@
     background-size: 24px 24px;
   }
 
-  /* Tarjetas de pilar en ResumenServicios: panel "reveal" que sube desde abajo
+  /* Tarjetas de servicio en ResumenServicios: panel "reveal" que sube desde abajo
      al hover/focus (rotateX + transform-origin, sin cubrir Tailwind nativo). */
-  .pilar-card {
+  .servicio-card {
     perspective: 1000px;
   }
-  .pilar-card__panel {
+  .servicio-card__panel {
     transform: rotateX(-90deg);
     transform-origin: bottom;
     backface-visibility: hidden;
     transition: transform 0.4s ease;
   }
-  .pilar-card:hover .pilar-card__panel,
-  .pilar-card:focus-visible .pilar-card__panel {
+  .servicio-card:hover .servicio-card__panel,
+  .servicio-card:focus-visible .servicio-card__panel {
     transform: rotateX(0deg);
   }
 

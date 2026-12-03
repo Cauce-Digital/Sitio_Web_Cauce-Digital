@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
-import { pilares } from "@/lib/pilares";
+import { servicios } from "@/lib/servicios";
 import { HookSidebar } from "@/components/ui/HookSidebar";
 
 const quickLinks = [
@@ -68,10 +68,13 @@ export function Footer() {
 
                 return [
                   enlace,
-                  <li key="pilares-hook" className="pl-1">
+                  <li key="servicios-hook" className="pl-1">
                     <HookSidebar
                       label="Servicios"
-                      items={pilares.map((p) => ({ label: p.nombre, href: `/servicios/${p.slug}` }))}
+                      items={servicios.map((servicio) => ({
+                        label: servicio.nombre,
+                        href: `/servicios/${servicio.slug}`,
+                      }))}
                       color="var(--color-primary)"
                       dashed={true}
                       className="mt-1"
