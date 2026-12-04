@@ -5,8 +5,9 @@ import { ServicioCard } from "@/components/cards/ServicioCard";
 import { servicios } from "@/lib/servicios";
 
 export const metadata: Metadata = {
-  title: "Nuestros servicios | Cauce Digital",
-  description: "TODO-COPY: descripción SEO del índice de servicios.",
+  title: "Servicios para negocios turísticos | Cauce Digital",
+  description:
+    "Presencia, marketing, operación y formalización para guías, operadores, transporte y restoranes. Entra por el servicio que necesitas hoy.",
 };
 
 export default function ServiciosPage() {
@@ -15,11 +16,12 @@ export default function ServiciosPage() {
       <section className="bg-wave-pattern">
         <div className="mx-auto max-w-6xl px-4 py-section-sm md:px-6 md:py-section-md lg:py-section-lg">
           <h1 className="font-heading text-h1 md:text-h1-lg font-semibold text-text">
-            Nuestros servicios
+            Servicios
           </h1>
           <p className="mt-4 max-w-2xl text-base text-text-secondary md:text-lg">
-            Cuatro formas concretas de ayudarte a digitalizar tu negocio. Elige
-            por dónde partir según lo que necesitas hoy.
+            Cada negocio turístico llega en una etapa distinta. Por eso no hay
+            un primer paso correcto: entras por el que necesitas hoy, y todos
+            llevan al mismo cauce.
           </p>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -36,7 +38,7 @@ export default function ServiciosPage() {
             ¿No sabes por dónde empezar?
           </h2>
           <Button asChild size="lg" className="font-semibold hover:bg-primary-hover">
-            <Link href="/contacto">Conversemos</Link>
+            <Link href="/contacto">Agenda tu diagnóstico gratuito</Link>
           </Button>
         </div>
       </section>

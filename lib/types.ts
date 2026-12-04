@@ -30,6 +30,12 @@ export type FormulaTrabajoItem = {
   texto: string;
 };
 
+// Un elemento de "Lo que incluye hoy": título en negrita + descripción.
+export type ItemAlcance = {
+  titulo: string;
+  texto: string;
+};
+
 export type SlugServicio =
   | "presencia-digital"
   | "marketing-digital"
@@ -44,8 +50,8 @@ export type Servicio = {
   promesa: string; // encabezado, 1 línea
   aQuienLeSirve: string; // 1 línea, para el índice /servicios
   queResuelve: string;
-  alcanceHoy: string; // qué incluye el servicio hoy (se muestra desde R8c)
-  formulaTrabajo: FormulaTrabajoItem[]; // largo variable entre servicios — no asumir un # fijo
+  alcanceHoy: ItemAlcance[]; // "Lo que incluye hoy" — largo variable entre servicios
+  formulaTrabajo: FormulaTrabajoItem[]; // "Cómo lo trabajamos" — 3 pasos en la landing
   pruebaConfianza?: string; // opcional — no todos los servicios tienen caso aún
   seoTitulo: string;
   seoDescripcion: string;
