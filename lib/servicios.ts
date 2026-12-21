@@ -2,8 +2,8 @@ import { FileCheck, Globe, Megaphone, Workflow } from "lucide-react";
 import type { Servicio, SlugServicio } from "@/lib/types";
 
 // Los 4 servicios del sitio, en orden de exhibición fijo (orden de demanda):
-// coincide con /servicios, ResumenServicios (Home), el dropdown del Header y
-// el Footer. No reordenar.
+// coincide con /servicios, Afluentes (Home), el dropdown del Header y el
+// Footer. No reordenar.
 //
 // Copy definitivo de R8c. Los 3 pasos de `formulaTrabajo` son el mismo
 // recorrido para todos los servicios: Diagnóstico gratuito → Implementación →

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Código retirado pendiente de revisión: no se compila ni se lintea.
+    "Trash-Review/**",
   ]),
 ]);
 

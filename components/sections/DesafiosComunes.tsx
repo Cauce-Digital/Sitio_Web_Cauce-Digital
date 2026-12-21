@@ -2,13 +2,16 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const desafios = [
   {
-    cita: "Siento que todo se está digitalizando y mi negocio se va quedando atrás.",
+    cita: "Casi todo lo vendo cuando el cliente ya llegó, y así es difícil proyectar la temporada.",
   },
   {
-    cita: "Todo el mundo habla de digitalizarse, de IA, de automatizar… pero no sé cómo ayudaría a mi negocio. Además, no sabría por dónde comenzar.",
+    cita: "Mi negocio depende de la temporada, y me gustaría llegar a nuevos clientes y oportunidades el resto del año.",
   },
   {
-    cita: "Dudo de que un consultor entienda de verdad cómo funciona lo mío.",
+    cita: "Escucho que la tecnología podría ayudarme, pero no sé cómo aplicarla a lo mío.",
+  },
+  {
+    cita: "Mi negocio ya funciona y quiero formalizarlo, pero no sé por dónde empezar.",
   },
 ];
 
@@ -21,7 +24,7 @@ export function DesafiosComunes() {
         </h2>
       </ScrollReveal>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
         {desafios.map((desafio) => (
           <ScrollReveal key={desafio.cita} className="flex flex-col gap-4 rounded-xl bg-card p-6 ring-1 ring-foreground/10">
             <p className="font-heading text-base italic text-text">
@@ -33,7 +36,7 @@ export function DesafiosComunes() {
 
       <ScrollReveal className="mt-8">
         <p className="text-base text-text-secondary">
-          Podemos resolver estas y otras dudas con una{" "}
+          Podemos resolver estas y otras dudas en una{" "}
           <a href="/contacto" className="font-semibold text-primary hover:text-primary-hover underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-primary-light rounded-md">
             conversación sincera
           </a>

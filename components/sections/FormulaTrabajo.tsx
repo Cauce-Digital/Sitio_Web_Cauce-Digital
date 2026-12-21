@@ -2,19 +2,19 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const pasos = [
   {
-    nombre: "Diagnóstico",
+    nombre: "Diagnóstico gratuito",
     descripcion:
-      "Partimos por entender tu negocio: cómo operas hoy, qué te está frenando y dónde están las oportunidades reales. Sin esto, cualquier propuesta sería a ciegas.",
+      "Conversamos sobre tu negocio, cómo operas hoy y qué te está frenando. Sales con una hoja de ruta clara, sin compromiso.",
   },
   {
     nombre: "Implementación",
     descripcion:
-      "Ponemos manos a la obra y dejamos la solución funcionando — operándola por ti y explicándote cada paso en simple, sin tecnicismos.",
+      "Ponemos manos a la obra y dejamos la solución funcionando, explicándote cada paso en simple.",
   },
   {
     nombre: "Resultados",
     descripcion:
-      "Miramos juntos qué cambió: una operación más ordenada, decisiones más claras y tiempo que recuperas. Ajustamos si hace falta.",
+      "Miramos juntos qué cambió y ajustamos lo que haga falta.",
   },
 ];
 

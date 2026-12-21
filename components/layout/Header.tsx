@@ -20,8 +20,12 @@ const navLinkClassName =
 
 // size="lg" en components/ui/button.tsx ya cumple el spec del Brief #4
 // (alto 44px, radio 8px); aquí solo se ajustan peso de fuente y hover de marca.
+//
+// "Diagnóstico gratuito" es largo: bajo 400 px el botón puede encogerse y
+// partir el texto en dos líneas (shrink + whitespace-normal), con menos
+// padding y letra. Desde 400 px vuelve a una sola línea.
 const ctaClassName =
-  "font-semibold hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary-light";
+  "shrink whitespace-normal px-3 text-center text-[13px] leading-tight font-semibold hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary-light min-[400px]:shrink-0 min-[400px]:whitespace-nowrap min-[400px]:px-5 min-[400px]:text-sm";
 
 // Umbral (px) bajo el cual el header nunca se oculta — evita que desaparezca
 // con el primer roce de scroll dentro del hero.
@@ -82,7 +86,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
         <Link
           href="/"
-          className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2"
+          className="shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2"
           onClick={() => setMenuOpen(false)}
         >
           <Image
@@ -154,7 +158,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Button asChild size="lg" className={ctaClassName}>
-            <Link href="/contacto">Conversemos</Link>
+            <Link href="/contacto">Diagnóstico gratuito</Link>
           </Button>
 
           <button
@@ -162,7 +166,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex size-11 items-center justify-center rounded-md text-text outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 md:hidden"
+            className="flex size-11 shrink-0 items-center justify-center rounded-md text-text outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 md:hidden"
           >
             {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>

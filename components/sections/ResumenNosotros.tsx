@@ -10,10 +10,10 @@ export function ResumenNosotros() {
             Quiénes somos
           </h2>
           <p className="text-base text-text-secondary">
-            Cauce es una consultora de digitalización nacida en Valdivia.
-            Trabajamos de forma simple: escuchamos tu negocio, te hablamos
-            claro y ponemos la tecnología a trabajar por ti — sin
-            tecnicismos y sin venderte lo que no necesitas.
+            Cauce nace en Valdivia, en una región donde el turismo mueve la
+            economía local. Trabajamos de forma simple: escuchamos tu
+            negocio, te hablamos claro y ponemos la tecnología a trabajar por
+            ti, sin tecnicismos y sin venderte lo que no necesitas.
           </p>
           <Link
             href="/nosotros"
